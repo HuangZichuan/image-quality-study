@@ -82,20 +82,30 @@
             <div id="acr-marker" class="inspect-marker hidden"></div>
           </div>
           <div class="inspect-pane" id="acr-inspect-pane">
-            <div class="inspect-title">1:1 原尺寸检查</div>
-            <canvas id="acr-inspect" class="inspect-canvas" style="width:360px;height:360px"></canvas>
+            <div class="inspect-title">1.5× 检查</div>
+            <canvas id="acr-inspect" class="inspect-canvas" style="width:540px;height:540px"></canvas>
             <div class="inspect-note">鼠标移到左侧图上任意位置</div>
           </div>
         </div>
         <div id="pair-stage" class="hidden">
+          <div class="pair-col" id="ref-col">
+            <div class="view-pane" id="ref-view">
+              <img id="ref-image" alt="" draggable="false">
+              <div id="ref-marker" class="inspect-marker hidden"></div>
+            </div>
+            <div class="inspect-pane">
+              <div class="inspect-title">原图（参考）· 1.5×</div>
+              <canvas id="ref-inspect" class="inspect-canvas" style="width:300px;height:300px"></canvas>
+            </div>
+          </div>
           <div class="pair-col">
             <div class="view-pane" id="left-view">
               <img id="left-image" alt="" draggable="false">
               <div id="left-marker" class="inspect-marker hidden"></div>
             </div>
             <div class="inspect-pane">
-              <div class="inspect-title">左图 · 1:1 原尺寸</div>
-              <canvas id="left-inspect" class="inspect-canvas" style="width:240px;height:240px"></canvas>
+              <div class="inspect-title">左图 · 1.5×</div>
+              <canvas id="left-inspect" class="inspect-canvas" style="width:300px;height:300px"></canvas>
             </div>
           </div>
           <div class="pair-col">
@@ -104,8 +114,8 @@
               <div id="right-marker" class="inspect-marker hidden"></div>
             </div>
             <div class="inspect-pane">
-              <div class="inspect-title">右图 · 1:1 原尺寸</div>
-              <canvas id="right-inspect" class="inspect-canvas" style="width:240px;height:240px"></canvas>
+              <div class="inspect-title">右图 · 1.5×</div>
+              <canvas id="right-inspect" class="inspect-canvas" style="width:300px;height:300px"></canvas>
             </div>
           </div>
         </div>
@@ -145,10 +155,11 @@
     </div>
   </div>
 
-  <!-- follow-cursor 1:1 loupe -->
+  <!-- follow-cursor loupe (demo only) -->
   <div id="inspect-loupe" class="loupe hidden" aria-hidden="true">
     <canvas id="loupe-acr" class="inspect-canvas loupe-acr"></canvas>
     <div class="loupe-pair">
+      <div class="loupe-cell"><span>原图</span><canvas id="loupe-ref" class="inspect-canvas"></canvas></div>
       <div class="loupe-cell"><span>左</span><canvas id="loupe-left" class="inspect-canvas"></canvas></div>
       <div class="loupe-cell"><span>右</span><canvas id="loupe-right" class="inspect-canvas"></canvas></div>
     </div>

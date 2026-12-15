@@ -26,11 +26,11 @@
   var URL_SEED = seedParam !== null && seedParam !== "" && isFinite(Number(seedParam)) ? Number(seedParam) : null;
 
   var INSPECT_LINE_ACR = USE_LOUPE
-    ? "· 主图按窗口自动缩放；鼠标移到图上任意位置，会弹出跟随鼠标的 1:2 放大窗（取 480×480 原像素，显示为 960×960；屏幕放不下时自动缩小），被查看区域在主图上用方框标出"
-    : "· 主图按窗口自动缩放；右侧有 1:1 原尺寸检查窗：鼠标移到图上任意位置，可查看该区域原始像素";
+    ? "· 主图按窗口自动缩放；鼠标移到图上任意位置，会弹出跟随鼠标的 1.5× 放大窗（取 480×480 原像素，显示为 720×720；屏幕放不下时自动缩小），被查看区域在主图上用方框标出"
+    : "· 主图按窗口自动缩放；右侧有 1.5× 检查窗：鼠标移到图上任意位置，可查看该区域细节";
   var INSPECT_LINE_PAIR = USE_LOUPE
-    ? "· 主图按窗口自动缩放；鼠标移到任一张图上，会弹出跟随鼠标的 1:2 放大窗（取 300×300 原像素，左右各 600×600 并排、同一区域；屏幕放不下时自动缩小），被查看区域在主图上用方框标出"
-    : "· 主图按窗口自动缩放；左右两图下方各有 1:1 原尺寸检查窗：鼠标移到任一图上，可查看该区域原始像素（左右同步）";
+    ? "· 主图按窗口自动缩放；鼠标移到任一张图上，会弹出跟随鼠标的 1.5× 放大窗（取 300×300 原像素，原图/左图/右图各 450×450 并排、同一区域；屏幕放不下时自动缩小），被查看区域在主图上用方框标出"
+    : "· 主图按窗口自动缩放；三张图下方各有 1.5× 检查窗：鼠标移到任一图上，可查看该区域细节（三图同步）";
 
   var ACR_INSTRUCTIONS = [
     "本实验会逐张展示图片，请为每张图的「整体质量」打分。",
@@ -46,12 +46,14 @@
     "请按正常观看距离、屏幕亮度评价；检查窗可用可不用。",
   ];
   var PAIR_INSTRUCTIONS = [
-    "本实验每次并排展示两张图，请判断哪一张的「整体画质更好」。",
+    "本实验每次并排展示三张图：最左侧是「原图（参考）」，中间是「左图」，右侧是「右图」。",
+    "请判断左图与右图哪一张的「整体画质更好」（你可以参考原图）。",
     "",
     "1 = 左图更好    2 = 差不多（看不出差别）    3 = 右图更好",
     "",
     "· 键盘 1 / 2 / 3 选择，也可以点下方按钮",
     "· Backspace 返回上一张（可改选）",
+    "· 最左侧原图始终可见；只评左图与右图，不要给原图打分",
     INSPECT_LINE_PAIR,
     "· 每 40 次会提示休息",
     "",
@@ -266,22 +268,30 @@
     var seen = {};
     var paths = [];
     function add(p) { if (p && !seen[p]) { seen[p] = true; paths.push(p); } }
+    var refs = pairRefMap();
     calibrationPaths().forEach(add);
     state.trials.slice(0, PRELOAD_READY_TRIALS).forEach(function (t) {
       if (MODE === "acr") add(t.stimulus.path);
-      else { add(t.a.path); add(t.b.path); }
+      else { add(t.a.path); add(t.b.path); add(refs[t.content]); }
     });
     return paths;
+  }
+
+  function pairRefMap() {
+    var map = {};
+    state.manifest.contents.forEach(function (c) { if (c.reference) map[c.id] = c.reference; });
+    return map;
   }
 
   function preloadPaths() {
     var seen = {};
     var paths = [];
     function add(p) { if (p && !seen[p]) { seen[p] = true; paths.push(p); } }
+    var refs = pairRefMap();
     calibrationPaths().forEach(add);
     state.trials.forEach(function (t) {
       if (MODE === "acr") add(t.stimulus.path);
-      else { add(t.a.path); add(t.b.path); }
+      else { add(t.a.path); add(t.b.path); add(refs[t.content]); }
     });
     return paths;
   }
@@ -390,15 +400,16 @@
 
   // ------------------------------------------------------- 1:1 / 1:2 inspection
   // Follow-cursor loupe: on pointer move over the image, show a floating
-  // 1:2 (1 image px = 2 CSS px, i.e. 2x zoom) crop around the cursor; the same
-  // region is marked on the main image.
+  // 1.5x (1 image px = 1.5 CSS px) crop around the cursor; the same region is
+  // marked on the main image. Formal mode uses fixed 1.5x panes instead.
   var ACR_CROP = 480;
   var PAIR_CROP = 300;
-  var LOUPE_SCALE = 2;
+  var LOUPE_SCALE = 1.5;
+  var INSPECT_SCALE = 1.5;
   var LOUPE_GAP = 8;
   var LOUPE_CHROME = 20;
   var ACR_PANE_CROP = 360;
-  var PAIR_PANE_CROP = 240;
+  var PAIR_PANE_CROP = 200;
   var LOUPE = $("inspect-loupe");
   var LOUPE_OFFSET = 26;
 
@@ -490,8 +501,12 @@
         drawInspect(img, $("loupe-acr"), state.inspect.nx, state.inspect.ny, ACR_CROP, loupeEffectiveScale(ACR_CROP, 1));
         drawMarker($("acr-marker"), img, state.inspect.nx, state.inspect.ny, ACR_CROP);
       } else {
-        var li = $("left-image"), ri = $("right-image");
-        var ps = loupeEffectiveScale(PAIR_CROP, 2);
+        var li = $("left-image"), ri = $("right-image"), gi = $("ref-image");
+        var ps = loupeEffectiveScale(PAIR_CROP, 3);
+        if (gi && gi.naturalWidth) {
+          drawInspect(gi, $("loupe-ref"), state.inspect.nx, state.inspect.ny, PAIR_CROP, ps);
+          drawMarker($("ref-marker"), gi, state.inspect.nx, state.inspect.ny, PAIR_CROP);
+        }
         if (li && li.naturalWidth) {
           drawInspect(li, $("loupe-left"), state.inspect.nx, state.inspect.ny, PAIR_CROP, ps);
           drawMarker($("left-marker"), li, state.inspect.nx, state.inspect.ny, PAIR_CROP);
@@ -504,20 +519,24 @@
       showLoupe();
       return;
     }
-    // full (formal) mode: fixed 1:1 inspection panes
+    // full (formal) mode: fixed 1.5x inspection panes
     if (MODE === "acr") {
       var img = $("acr-image");
       if (!img || !img.naturalWidth) return;
-      drawInspect(img, $("acr-inspect"), state.inspect.nx, state.inspect.ny, ACR_PANE_CROP);
+      drawInspect(img, $("acr-inspect"), state.inspect.nx, state.inspect.ny, ACR_PANE_CROP, INSPECT_SCALE);
       drawMarker($("acr-marker"), img, state.inspect.nx, state.inspect.ny, ACR_PANE_CROP);
     } else {
-      var li = $("left-image"), ri = $("right-image");
+      var li = $("left-image"), ri = $("right-image"), gi = $("ref-image");
+      if (gi && gi.naturalWidth) {
+        drawInspect(gi, $("ref-inspect"), state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP, INSPECT_SCALE);
+        drawMarker($("ref-marker"), gi, state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP);
+      }
       if (li && li.naturalWidth) {
-        drawInspect(li, $("left-inspect"), state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP);
+        drawInspect(li, $("left-inspect"), state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP, INSPECT_SCALE);
         drawMarker($("left-marker"), li, state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP);
       }
       if (ri && ri.naturalWidth) {
-        drawInspect(ri, $("right-inspect"), state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP);
+        drawInspect(ri, $("right-inspect"), state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP, INSPECT_SCALE);
         drawMarker($("right-marker"), ri, state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP);
       }
     }
@@ -539,7 +558,7 @@
     if (!USE_LOUPE) return;
     state.inspect.active = false;
     hideLoupe();
-    ["acr-marker", "left-marker", "right-marker"].forEach(function (id) {
+    ["acr-marker", "ref-marker", "left-marker", "right-marker"].forEach(function (id) {
       var m = $(id);
       if (m) m.classList.add("hidden");
     });
@@ -548,7 +567,7 @@
   function resetInspect() {
     state.inspect = { nx: 0.5, ny: 0.5, px: 0, py: 0, used: false, active: false };
     hideLoupe();
-    ["acr-marker", "left-marker", "right-marker"].forEach(function (id) {
+    ["acr-marker", "ref-marker", "left-marker", "right-marker"].forEach(function (id) {
       var m = $(id);
       if (m) m.classList.add("hidden");
     });
@@ -584,13 +603,28 @@
       pairStage.classList.remove("hidden");
       acrBox.classList.add("hidden");
       pairBox.classList.remove("hidden");
-      prompt.textContent = "请比较左右两张图，哪一张的整体画质更好？（1 = 左图，2 = 差不多，3 = 右图）";
+      prompt.textContent = "最左侧为原图（参考）；请比较左图与右图，哪一张的整体画质更好？（1 = 左图，2 = 差不多，3 = 右图）";
       var byId = state.manifest.byId();
       var leftImg = $("left-image");
       var rightImg = $("right-image");
+      var refMap = pairRefMap();
+      var refUrl = refMap[t.content] || "";
+      var refImg = $("ref-image");
+      var refCol = $("ref-col");
+      if (refUrl) {
+        refImg.src = refUrl;
+        refCol.classList.remove("hidden");
+      } else {
+        refImg.removeAttribute("src");
+        refCol.classList.add("hidden");
+      }
       leftImg.src = byId[t.left].path;
       rightImg.src = byId[t.right].path;
-      ready = Promise.all([waitImage(leftImg), waitImage(rightImg)]);
+      ready = Promise.all([
+        refUrl ? waitImage(refImg) : Promise.resolve(),
+        waitImage(leftImg),
+        waitImage(rightImg),
+      ]);
     }
 
     Promise.resolve(ready).then(function () {
@@ -614,6 +648,7 @@
           rate: t.rate,
           a: t.a.id,
           b: t.b.id,
+          ref: refUrl || "",
           a_codec: t.a.codec,
           b_codec: t.b.codec,
           a_rate: t.a.rate,
@@ -821,8 +856,8 @@
         ? "键盘 1–5 打分 · Backspace 返回 · "
         : "键盘 1 左图 / 2 差不多 / 3 右图 · Backspace 返回 · ") +
       (USE_LOUPE
-        ? "鼠标移到图上弹出跟随的 1:2 放大窗" + (MODE === "acr" ? "" : "（左右同步）")
-        : "鼠标移到图上查看" + (MODE === "acr" ? "右侧" : "下方") + " 1:1 检查窗") +
+        ? "鼠标移到图上弹出跟随的 1.5× 放大窗" + (MODE === "acr" ? "" : "（原图/左图/右图同步）")
+        : "鼠标移到图上查看" + (MODE === "acr" ? "右侧" : "下方") + " 1.5× 检查窗") +
       " · F 全屏";
 
     log("session_start", {
@@ -944,7 +979,7 @@
   $("overlay-btn").addEventListener("click", function () {
     if (state.overlayAction) closeOverlay();
   });
-  ["acr-image", "left-image", "right-image"].forEach(function (id) {
+  ["acr-image", "ref-image", "left-image", "right-image"].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     el.addEventListener("pointermove", function (e) { onInspectMove(el, e); });
