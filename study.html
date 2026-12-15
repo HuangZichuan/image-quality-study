@@ -89,6 +89,16 @@
           </div>
         </div>
         <div id="pair-stage" class="hidden">
+          <div class="pair-col">
+            <div class="view-pane" id="left-view">
+              <img id="left-image" alt="" draggable="false">
+              <div id="left-marker" class="inspect-marker hidden"></div>
+            </div>
+            <div class="inspect-pane">
+              <div class="inspect-title">左图 · 1.5×</div>
+              <canvas id="left-inspect" class="inspect-canvas" style="width:300px;height:300px"></canvas>
+            </div>
+          </div>
           <div class="pair-col ref-col" id="ref-col">
             <div class="view-pane" id="ref-view">
               <img id="ref-image" alt="" draggable="false">
@@ -98,16 +108,6 @@
             <div class="inspect-pane">
               <div class="inspect-title">原图（参考）· 1.5×</div>
               <canvas id="ref-inspect" class="inspect-canvas" style="width:300px;height:300px"></canvas>
-            </div>
-          </div>
-          <div class="pair-col">
-            <div class="view-pane" id="left-view">
-              <img id="left-image" alt="" draggable="false">
-              <div id="left-marker" class="inspect-marker hidden"></div>
-            </div>
-            <div class="inspect-pane">
-              <div class="inspect-title">左图 · 1.5×</div>
-              <canvas id="left-inspect" class="inspect-canvas" style="width:300px;height:300px"></canvas>
             </div>
           </div>
           <div class="pair-col">
