@@ -132,13 +132,15 @@ def content_entry(idx, sid, split, src, web, do_encode):
     all_sids = MOBILE + PROFESSIONAL
     is_mobile = idx < len(MOBILE)
     full_split = "mobile" if is_mobile else "professional"
+    sess = 1 if idx in SESSION_1 else 2
+    prefix = f"samples/session{sess}"
     _, levels = match_levels(sid, src)
 
     # reference (GT)
     gt_src = src / "clic2020_test" / f"{sid}.png"
     if not gt_src.exists():
         raise SystemExit(f"missing GT: {gt_src}")
-    gt_rel = f"samples/GT/{sid}.webp"
+    gt_rel = f"{prefix}/GT/{sid}.webp"
     if do_encode:
         size, gt_bytes = encode_webp(gt_src, web / gt_rel)
     else:
@@ -148,7 +150,7 @@ def content_entry(idx, sid, split, src, web, do_encode):
     stimuli = []
     for lv in levels:
         for codec, info in (("PICO", lv["pico"]), ("PULSE", lv["pulse"])):
-            rel = f"samples/{codec}/{sid}_{lv['level']}.webp"
+            rel = f"{prefix}/{codec}/{sid}_{lv['level']}.webp"
             if do_encode:
                 encode_webp(info["path"], web / rel)
             nbytes = (web / rel).stat().st_size
@@ -184,7 +186,7 @@ def content_entry(idx, sid, split, src, web, do_encode):
     return {
         "id": sid,
         "split": full_split,
-        "session": 1 if idx in SESSION_1 else 2,
+        "session": sess,
         "width": size[0],
         "height": size[1],
         "reference": gt_rel,
@@ -254,6 +256,23 @@ def main():
     }
     (web / "manifest.json").write_text(json.dumps(full, ensure_ascii=False, indent=1) + "\n")
 
+    # Per-session manifests: ACR session 1/2 each contain only their own 10
+    # contents and live entirely under samples/session{N}/.
+    for s in (1, 2):
+        sub = [strip_priv(e) for e in entries if e["session"] == s]
+        sess_manifest = {
+            "name": f"CLIC2020-20 (PICO vs PULSE) — session {s}",
+            "protocol": "any",
+            "seed": 0,
+            "notes": (f"ACR session {s}/2: {len(sub)} CLIC2020 contents (mobile + professional), "
+                      "PICO and PULSE at 5 bpp-aligned levels L1..L5, plus REF = original."),
+            "created": "2026-12-15",
+            "source": "CLIC2020 test set; PICO and PULSE reconstructions",
+            "contents": sub,
+        }
+        (web / f"manifest_session{s}.json").write_text(
+            json.dumps(sess_manifest, ensure_ascii=False, indent=1) + "\n")
+
     demo_acr_contents = [subset_content(entries[i], keep_rates={"L1"}, include_ref=True) for i in DEMO_ACR]
     demo_acr = {
         "name": "CLIC2020-20 demo (ACR, 6 stimuli)",
@@ -277,6 +296,7 @@ def main():
     (web / "demo_pairs_manifest.json").write_text(json.dumps(demo_pair, ensure_ascii=False, indent=1) + "\n")
 
     print(f"written: manifest.json ({len(entries)} contents, {sum(len(e['stimuli']) for e in entries)} stimuli), "
+          f"manifest_session1.json / manifest_session2.json, "
           f"demo_manifest.json ({sum(len(e['stimuli']) for e in demo_acr_contents)} stimuli), "
           f"demo_pairs_manifest.json ({sum(len(e['stimuli']) for e in demo_pair_contents)} stimuli)")
     print(f"max matching error = {max_err:.3f}")

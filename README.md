@@ -56,10 +56,15 @@ assets/core.js           manifest 加载、可复现随机、试次生成
 assets/csv.js             CSV 导出（与 export_csv.py 同列）
 assets/study.js          页面流程控制（含 1:1 检查窗、场次过滤、预加载）
 assets/style.css
-samples/GT/              20 张原图 WebP（REF）
-samples/PICO/            100 张 PICO WebP（20 content × L1–L5）
-samples/PULSE/           100 张 PULSE WebP（20 content × L1–L5）
-manifest.json            正式清单：20 content / 220 stimuli（含 session=1|2、bpp）
+samples/session1/GT/      第 1 场原图 WebP（10 张，REF）
+samples/session1/PICO/    第 1 场 PICO WebP（50 张 = 10 content × L1–L5）
+samples/session1/PULSE/   第 1 场 PULSE WebP（50 张）
+samples/session2/GT/      第 2 场原图 WebP（10 张，REF）
+samples/session2/PICO/    第 2 场 PICO WebP（50 张）
+samples/session2/PULSE/   第 2 场 PULSE WebP（50 张）
+manifest.json            正式清单（全部）：20 content / 220 stimuli（Pairwise 与向后兼容用）
+manifest_session1.json   第 1 场 ACR 清单：10 content / 110 stimuli
+manifest_session2.json   第 2 场 ACR 清单：10 content / 110 stimuli
 demo_manifest.json       ACR 演示：6 stimuli（2 content × PICO L1 / PULSE L1 / REF）
 demo_pairs_manifest.json Pairwise 演示：12 stimuli（6 对）
 tools/build_clic20.py    从 CLIC2020/PICO/PULSE 源目录构建本测试集与 manifest
@@ -72,23 +77,23 @@ docs/参与说明.md         发给被试的说明
 ## 实验设计
 
 - **测试集**：CLIC2020 20 个 content（10 mobile，10 professional；含竖图 / 横图 / 1 张方图）。每个 content 由 PICO / PULSE 各自 8 个原始 bpp 点中，按公共 bpp 范围 [max(min), min(max)] 取对数等距 5 个目标点（L1–L5）做最近点匹配，全部 20 个 content 的匹配误差 ≤ 10%。
-- **ACR 正式**：每场 10 个 content ×（PICO L1–L5 + PULSE L1–L5 + REF）= 110 个刺激 + 3 练习 + 11 隐藏重复 = **124 题**；拆为第 1 场 / 第 2 场（按 `session` 字段过滤），两场都做完才覆盖 20 个 content。开始前先看两张基准图（原图 REF、码率最低 L1 样例）。
+- **ACR 正式**：每场 10 个 content ×（PICO L1–L5 + PULSE L1–L5 + REF）= 110 个刺激 + 3 练习 + 11 隐藏重复 = **124 题**；拆为第 1 场 / 第 2 场，每场只加载自己的 `manifest_sessionN.json` 与 `samples/sessionN/` 下图片（预加载只拉本场 110 张），两场都做完才覆盖 20 个 content。开始前先看两张基准图（原图 REF、码率最低 L1 样例）。
 - **Pairwise 正式**：20 个 content × L1–L5 = 100 对（每对 PICO vs PULSE，同 content 同 bpp 水平）+ 3 练习 + 10 隐藏重复 = **113 组**；左右随机，可判平局。
 - **1:1 检查窗**：主图按窗口自动缩放（`object-fit: contain`）；右侧（Pairwise 为下方）有按 `devicePixelRatio` 绘制的 1:1 原像素检查窗，鼠标移到图上任意位置即可查看对应区域；被查看区域在主图上用方框标出；Pairwise 左右同步同一区域。响应日志记录 `inspect_used`。
-- **图片预加载**：页面打开后立即并发预加载本协议实际用到的全部图片（并发 6）；表单处显示进度，未完成前「开始实验」保持禁用；试次渲染不再等待网络。
+- **图片预加载**：页面打开后立即并发预加载本场实际用到的全部图片（并发 6；ACR 每场 110 张约 60–95 MB，Pairwise 全量 200 张）；表单处显示进度，校准图与前 8 张就绪即可开始，其余后台继续；试次渲染优先命中缓存。
 - 最短观看 0.5 秒；每 40 题提示休息；`Backspace` 可返回上一题；`F` 全屏。
 - 进度自动保存到 `localStorage`（键含协议 / 场次），刷新或关闭后在同一浏览器里可恢复；换浏览器 / 清缓存会丢失。
 - `session_start` 会记录屏幕分辨率、`devicePixelRatio`、视口、全屏状态、场次与随机种子。
 
 ## 修改/重建刺激
 
-核心脚本是 `tools/build_clic20.py`（路径常量在文件顶部：`GT_DIR`、`PICO_DIR`、`PULSE_DIR`、`OUT_DIR`）。修改 `CONTENTS`（20 个 content 的 ID、split、session）、`DEMO_ACR`、`DEMO_PAIRWISE` 或 `WEBP_QUALITY` 后运行：
+核心脚本是 `tools/build_clic20.py`（路径常量在文件顶部：`GT_DIR`、`PICO_DIR`、`PULSE_DIR`、`OUT_DIR`）。修改 `MOBILE`/`PROFESSIONAL`（20 个 content）、`SESSION_1`（第 1 场 content 索引集合）、`DEMO_ACR`、`DEMO_PAIRWISE` 或 `WEBP_QUALITY` 后运行：
 
 ```bash
 python3 tools/build_clic20.py
 ```
 
-脚本会从源目录读取 PICO / PULSE 各 bpp 点的重建图，按 5 点 log 阶梯匹配 L1–L5，重新编码 WebP 并写出三个 manifest。注意：源数据目前在 Obsidian 库的绝对路径下（`/Users/huangzichuan/Documents/*ObsidianVault/03_Projects/PICO/...`），换机器需改路径常量或先拷贝源数据。
+脚本会从源目录读取 PICO / PULSE 各 bpp 点的重建图，按 5 点 log 阶梯匹配 L1–L5，重新编码 WebP，按 content 所属场次写到 `samples/session1/`、`samples/session2/`，并写出 `manifest.json`、`manifest_session1.json`、`manifest_session2.json`、`demo_manifest.json`、`demo_pairs_manifest.json` 五个清单。注意：源数据目前在 Obsidian 库的绝对路径下（`/Users/huangzichuan/Documents/*ObsidianVault/03_Projects/PICO/...`），换机器需改路径常量或先拷贝源数据。
 
 ## 已知限制
 

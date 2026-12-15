@@ -11,7 +11,7 @@
    "session": 1,
    "width": 1080,
    "height": 1920,
-   "reference": "samples/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
+   "reference": "samples/session1/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
    "levels": [
     {
      "level": "L1",
@@ -65,7 +65,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.129896,
-     "path": "samples/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
+     "path": "samples/session1/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
      "size": 361122
     },
     {
@@ -73,7 +73,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.138098,
-     "path": "samples/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
+     "path": "samples/session1/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
      "size": 377676
     }
    ]
@@ -84,7 +84,7 @@
    "session": 1,
    "width": 2016,
    "height": 1512,
-   "reference": "samples/GT/937c4977c0e2fb4ca5ff26e7f9b63702.webp",
+   "reference": "samples/session1/GT/937c4977c0e2fb4ca5ff26e7f9b63702.webp",
    "levels": [
     {
      "level": "L1",
@@ -138,7 +138,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.155384,
-     "path": "samples/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L1.webp",
+     "path": "samples/session1/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L1.webp",
      "size": 836210
     },
     {
@@ -146,7 +146,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.145678,
-     "path": "samples/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L1.webp",
+     "path": "samples/session1/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L1.webp",
      "size": 760710
     }
    ]
@@ -157,7 +157,7 @@
    "session": 1,
    "width": 1368,
    "height": 2048,
-   "reference": "samples/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
+   "reference": "samples/session1/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
    "levels": [
     {
      "level": "L1",
@@ -211,7 +211,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.096083,
-     "path": "samples/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
+     "path": "samples/session1/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
      "size": 378864
     },
     {
@@ -219,7 +219,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.095366,
-     "path": "samples/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
+     "path": "samples/session1/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
      "size": 365486
     }
    ]
@@ -230,7 +230,7 @@
    "session": 2,
    "width": 1512,
    "height": 2016,
-   "reference": "samples/GT/e58eeecc69309177f30808d671d08a55.webp",
+   "reference": "samples/session2/GT/e58eeecc69309177f30808d671d08a55.webp",
    "levels": [
     {
      "level": "L1",
@@ -284,7 +284,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.247263,
-     "path": "samples/PICO/e58eeecc69309177f30808d671d08a55_L1.webp",
+     "path": "samples/session2/PICO/e58eeecc69309177f30808d671d08a55_L1.webp",
      "size": 894690
     },
     {
@@ -292,7 +292,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.230925,
-     "path": "samples/PULSE/e58eeecc69309177f30808d671d08a55_L1.webp",
+     "path": "samples/session2/PULSE/e58eeecc69309177f30808d671d08a55_L1.webp",
      "size": 820836
     }
    ]
@@ -303,7 +303,7 @@
    "session": 2,
    "width": 2016,
    "height": 1512,
-   "reference": "samples/GT/d78b363974ac79908b79012f48de715d.webp",
+   "reference": "samples/session2/GT/d78b363974ac79908b79012f48de715d.webp",
    "levels": [
     {
      "level": "L1",
@@ -357,7 +357,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.222613,
-     "path": "samples/PICO/d78b363974ac79908b79012f48de715d_L1.webp",
+     "path": "samples/session2/PICO/d78b363974ac79908b79012f48de715d_L1.webp",
      "size": 781270
     },
     {
@@ -365,7 +365,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.230867,
-     "path": "samples/PULSE/d78b363974ac79908b79012f48de715d_L1.webp",
+     "path": "samples/session2/PULSE/d78b363974ac79908b79012f48de715d_L1.webp",
      "size": 708210
     }
    ]
@@ -376,7 +376,7 @@
    "session": 2,
    "width": 1365,
    "height": 2048,
-   "reference": "samples/GT/7b15bd76c8b0d936178672036648c8e6.webp",
+   "reference": "samples/session2/GT/7b15bd76c8b0d936178672036648c8e6.webp",
    "levels": [
     {
      "level": "L1",
@@ -430,7 +430,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.151079,
-     "path": "samples/PICO/7b15bd76c8b0d936178672036648c8e6_L1.webp",
+     "path": "samples/session2/PICO/7b15bd76c8b0d936178672036648c8e6_L1.webp",
      "size": 789376
     },
     {
@@ -438,7 +438,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.161101,
-     "path": "samples/PULSE/7b15bd76c8b0d936178672036648c8e6_L1.webp",
+     "path": "samples/session2/PULSE/7b15bd76c8b0d936178672036648c8e6_L1.webp",
      "size": 762704
     }
    ]

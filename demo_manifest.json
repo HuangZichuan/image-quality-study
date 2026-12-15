@@ -11,7 +11,7 @@
    "session": 1,
    "width": 1080,
    "height": 1920,
-   "reference": "samples/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
+   "reference": "samples/session1/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
    "levels": [
     {
      "level": "L1",
@@ -65,7 +65,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.129896,
-     "path": "samples/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
+     "path": "samples/session1/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
      "size": 361122
     },
     {
@@ -73,7 +73,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.138098,
-     "path": "samples/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
+     "path": "samples/session1/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
      "size": 377676
     },
     {
@@ -81,7 +81,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
+     "path": "samples/session1/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
      "size": 387542,
      "is_reference": true
     }
@@ -93,7 +93,7 @@
    "session": 1,
    "width": 1368,
    "height": 2048,
-   "reference": "samples/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
+   "reference": "samples/session1/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
    "levels": [
     {
      "level": "L1",
@@ -147,7 +147,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.096083,
-     "path": "samples/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
+     "path": "samples/session1/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
      "size": 378864
     },
     {
@@ -155,7 +155,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.095366,
-     "path": "samples/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
+     "path": "samples/session1/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
      "size": 365486
     },
     {
@@ -163,7 +163,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
+     "path": "samples/session1/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
      "size": 397452,
      "is_reference": true
     }

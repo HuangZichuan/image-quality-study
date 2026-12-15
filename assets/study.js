@@ -11,15 +11,15 @@
   var params = new URLSearchParams(window.location.search);
   var MODE = params.get("mode") === "pairwise" ? "pairwise" : "acr";
   var SET = params.get("set") === "demo" ? "demo" : "full";
+  var SESSION_ID = (MODE === "acr" && SET === "full") ? (params.get("session") === "2" ? 2 : 1) : null;
   var MANIFEST_URL =
     MODE === "acr"
-      ? (SET === "demo" ? "demo_manifest.json" : "manifest.json")
+      ? (SET === "demo" ? "demo_manifest.json" : "manifest_session" + SESSION_ID + ".json")
       : (SET === "demo" ? "demo_pairs_manifest.json" : "manifest.json");
   var REPEAT_FRAC = SET === "demo" ? 0 : 0.1;
   var PRACTICE_N = SET === "demo" ? 0 : 3;
   var BREAK_EVERY = 40;
   var MIN_VIEW_MS = 500;
-  var SESSION_ID = (MODE === "acr" && SET === "full") ? (params.get("session") === "2" ? 2 : 1) : null;
   var BACKUP_KEY = "iqs_backup_v1_" + MODE + "_" + SET + (SESSION_ID ? "_s" + SESSION_ID : "");
   var seedParam = params.get("seed");
   var URL_SEED = seedParam !== null && seedParam !== "" && isFinite(Number(seedParam)) ? Number(seedParam) : null;
@@ -75,7 +75,7 @@
     doneName: null,
     doneLog: null,
     doneLogName: null,
-    preload: { done: false, total: 0, failed: [] },
+    preload: { done: false, prefixReady: false, total: 0, prefix: 0, failed: [], prefixFailed: [] },
     inspect: { nx: 0.5, ny: 0.5, used: false },
   };
 
@@ -174,8 +174,11 @@
 
   // ------------------------------------------------------------- preloading
   // Fetch every stimulus image up-front so a trial never waits on the network.
-  // Runs in the background while the participant fills in the form.
+  // The calibration pair and the first few trials are loaded first: once they
+  // are ready the session can start, and the rest keep loading in the
+  // background while the participant fills in the form / answers.
   var PRELOAD_CONCURRENCY = 6;
+  var PRELOAD_READY_TRIALS = 8;
   var preloadCache = {};
 
   function preloadOne(path) {
@@ -194,8 +197,16 @@
         resolve(ok);
       }
       var timer = setTimeout(function () { fin(false); }, 30000);
+      var retried = false;
       img.onload = function () { fin(true); };
-      img.onerror = function () { fin(false); };
+      img.onerror = function () {
+        if (!retried) {
+          retried = true;
+          setTimeout(function () { img.src = path; }, 800);
+          return;
+        }
+        fin(false);
+      };
       img.src = path;
     });
   }
@@ -218,10 +229,48 @@
     return Promise.all(workers).then(function () { return failed; });
   }
 
+  function calibrationPaths() {
+    if (MODE !== "acr") return [];
+    var refs = state.manifest.stimuli().filter(function (s) { return s.isReference; });
+    var paths = [];
+    if (refs.length) paths.push(refs[0].path);
+    var candidates = state.manifest.stimuli().filter(function (s) {
+      return !s.isReference && !s.isAnchor;
+    });
+    if (!candidates.length) return paths;
+    var withBpp = candidates.filter(function (s) { return s.bpp !== null && isFinite(s.bpp); });
+    if (withBpp.length) {
+      withBpp.sort(function (a, b) { return a.bpp - b.bpp; });
+      paths.push(withBpp[0].path);
+    } else {
+      var sized = candidates.filter(function (s) {
+        return s.size !== null && isFinite(s.size) && s.size > 0;
+      });
+      if (sized.length) {
+        sized.sort(function (a, b) { return a.size - b.size; });
+        paths.push(sized[0].path);
+      }
+    }
+    return paths;
+  }
+
+  function prefixPaths() {
+    var seen = {};
+    var paths = [];
+    function add(p) { if (p && !seen[p]) { seen[p] = true; paths.push(p); } }
+    calibrationPaths().forEach(add);
+    state.trials.slice(0, PRELOAD_READY_TRIALS).forEach(function (t) {
+      if (MODE === "acr") add(t.stimulus.path);
+      else { add(t.a.path); add(t.b.path); }
+    });
+    return paths;
+  }
+
   function preloadPaths() {
     var seen = {};
     var paths = [];
     function add(p) { if (p && !seen[p]) { seen[p] = true; paths.push(p); } }
+    calibrationPaths().forEach(add);
     state.trials.forEach(function (t) {
       if (MODE === "acr") add(t.stimulus.path);
       else { add(t.a.path); add(t.b.path); }
@@ -231,31 +280,58 @@
 
   function startPreload() {
     var status = $("preload-status");
+    var prefix = prefixPaths();
     var paths = preloadPaths();
-    state.preload = { done: false, total: paths.length, failed: [] };
+    var seen = {};
+    prefix.forEach(function (p) { seen[p] = true; });
+    var rest = paths.filter(function (p) { return !seen[p]; });
+    state.preload = {
+      done: false, prefixReady: false, total: paths.length,
+      prefix: prefix.length, failed: [], prefixFailed: [],
+    };
+    function setStatus(text, isError) {
+      if (!status) return;
+      status.textContent = text;
+      status.classList.toggle("hint-error", !!isError);
+    }
     $("btn-start").disabled = true;
     $("btn-restore").disabled = true;
-    if (status) {
-      status.classList.remove("hint-error");
-      status.textContent = "正在预加载图片 0/" + paths.length + "…（可以同时填写上方信息）";
-    }
-    preloadImages(paths, function (loaded, total) {
-      if (status && !state.preload.done) {
-        status.textContent = "正在预加载图片 " + loaded + "/" + total + "…（可以同时填写上方信息）";
-      }
-    }).then(function (failed) {
-      state.preload.done = true;
-      state.preload.failed = failed;
-      if (failed.length) {
-        if (status) {
-          status.textContent = "有 " + failed.length + " 张图片预加载失败，请检查网络后刷新页面重试。";
-          status.classList.add("hint-error");
-        }
+    setStatus("正在预加载前 " + Math.min(PRELOAD_READY_TRIALS, state.trials.length) +
+      " 题图片 0/" + prefix.length + "…（可以同时填写上方信息）");
+    preloadImages(prefix, function (loaded, total) {
+      if (state.preload.done || state.preload.prefixReady) return;
+      setStatus("正在预加载前 " + Math.min(PRELOAD_READY_TRIALS, state.trials.length) +
+        " 题图片 " + loaded + "/" + total + "…（可以同时填写上方信息）");
+    }).then(function (prefixFailed) {
+      state.preload.prefixFailed = prefixFailed;
+      state.preload.prefixReady = true;
+      if (prefixFailed.length) {
+        state.preload.done = true;
+        state.preload.failed = prefixFailed;
+        setStatus("有 " + prefixFailed.length + " 张图片预加载失败，请检查网络后刷新页面重试。", true);
         return;
       }
-      if (status) status.textContent = "图片已全部就绪（" + paths.length + "/" + paths.length + "），可以开始。";
       $("btn-start").disabled = false;
       $("btn-restore").disabled = false;
+      if (rest.length) {
+        setStatus("前 " + Math.min(PRELOAD_READY_TRIALS, state.trials.length) +
+          " 题图片已就绪，可以开始；其余 " + rest.length + " 张继续在后台加载…");
+      }
+      return preloadImages(rest, function (loaded) {
+        if (state.preload.done) return;
+        setStatus("前 " + Math.min(PRELOAD_READY_TRIALS, state.trials.length) +
+          " 题图片已就绪，可以开始；后台继续加载 " + (prefix.length + loaded) + "/" + paths.length + "…");
+      }).then(function (failed) {
+        state.preload.done = true;
+        state.preload.failed = failed;
+        if (failed.length) {
+          setStatus("有 " + failed.length + " 张图片预加载失败，做到对应题目时会自动重试；网络恢复后刷新页面更稳妥。", true);
+        } else {
+          setStatus("图片已全部就绪（" + paths.length + "/" + paths.length + "），可以开始。");
+          $("btn-start").disabled = false;
+          $("btn-restore").disabled = false;
+        }
+      });
     });
   }
 
@@ -393,7 +469,7 @@
     state.phase = "loading";
     state.busy = false;
     resetInspect();
-    $("status").textContent = "";
+    $("status").textContent = "正在加载图片…";
     $("progress").textContent = (state.index + 1) + " / " + state.trials.length;
 
     var acrStage = $("acr-stage");
@@ -624,12 +700,8 @@
       $("form-hint").textContent = "请先勾选「我了解…」这一项。";
       return;
     }
-    if (!state.preload.done) {
-      $("form-hint").textContent = "图片还在预加载，请稍候再开始…";
-      return;
-    }
-    if (state.preload.failed.length) {
-      $("form-hint").textContent = "有图片预加载失败，请检查网络后刷新页面重试。";
+    if (!state.preload.prefixReady || state.preload.prefixFailed.length) {
+      $("form-hint").textContent = "前几题的图片还在预加载，请稍候再开始…";
       return;
     }
     var meta = {

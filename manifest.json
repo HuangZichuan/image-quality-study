@@ -12,7 +12,7 @@
    "session": 1,
    "width": 1080,
    "height": 1920,
-   "reference": "samples/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
+   "reference": "samples/session1/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
    "levels": [
     {
      "level": "L1",
@@ -66,7 +66,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.129896,
-     "path": "samples/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
+     "path": "samples/session1/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
      "size": 361122
     },
     {
@@ -74,7 +74,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.138098,
-     "path": "samples/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
+     "path": "samples/session1/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
      "size": 377676
     },
     {
@@ -82,7 +82,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.197164,
-     "path": "samples/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L2.webp",
+     "path": "samples/session1/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L2.webp",
      "size": 368736
     },
     {
@@ -90,7 +90,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.193769,
-     "path": "samples/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L2.webp",
+     "path": "samples/session1/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L2.webp",
      "size": 372950
     },
     {
@@ -98,7 +98,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.265606,
-     "path": "samples/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L3.webp",
+     "path": "samples/session1/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L3.webp",
      "size": 366092
     },
     {
@@ -106,7 +106,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.27642,
-     "path": "samples/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L3.webp",
+     "path": "samples/session1/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L3.webp",
      "size": 373756
     },
     {
@@ -114,7 +114,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.36559,
-     "path": "samples/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L4.webp",
+     "path": "samples/session1/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L4.webp",
      "size": 371204
     },
     {
@@ -122,7 +122,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.327959,
-     "path": "samples/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L4.webp",
+     "path": "samples/session1/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L4.webp",
      "size": 375596
     },
     {
@@ -130,7 +130,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.50914,
-     "path": "samples/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L5.webp",
+     "path": "samples/session1/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L5.webp",
      "size": 372182
     },
     {
@@ -138,7 +138,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.477882,
-     "path": "samples/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L5.webp",
+     "path": "samples/session1/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L5.webp",
      "size": 378400
     },
     {
@@ -146,7 +146,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
+     "path": "samples/session1/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
      "size": 387542,
      "is_reference": true
     }
@@ -158,7 +158,7 @@
    "session": 1,
    "width": 1512,
    "height": 2016,
-   "reference": "samples/GT/2f997f58b6f4a3301941f5bb543c3b7f.webp",
+   "reference": "samples/session1/GT/2f997f58b6f4a3301941f5bb543c3b7f.webp",
    "levels": [
     {
      "level": "L1",
@@ -212,7 +212,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.158869,
-     "path": "samples/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L1.webp",
+     "path": "samples/session1/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L1.webp",
      "size": 773926
     },
     {
@@ -220,7 +220,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.153549,
-     "path": "samples/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L1.webp",
+     "path": "samples/session1/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L1.webp",
      "size": 684354
     },
     {
@@ -228,7 +228,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.219821,
-     "path": "samples/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L2.webp",
+     "path": "samples/session1/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L2.webp",
      "size": 788668
     },
     {
@@ -236,7 +236,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.229269,
-     "path": "samples/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L2.webp",
+     "path": "samples/session1/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L2.webp",
      "size": 702522
     },
     {
@@ -244,7 +244,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.311616,
-     "path": "samples/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L3.webp",
+     "path": "samples/session1/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L3.webp",
      "size": 789822
     },
     {
@@ -252,7 +252,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.280696,
-     "path": "samples/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L3.webp",
+     "path": "samples/session1/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L3.webp",
      "size": 743958
     },
     {
@@ -260,7 +260,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.4523,
-     "path": "samples/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L4.webp",
+     "path": "samples/session1/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L4.webp",
      "size": 789434
     },
     {
@@ -268,7 +268,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.416131,
-     "path": "samples/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L4.webp",
+     "path": "samples/session1/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L4.webp",
      "size": 755996
     },
     {
@@ -276,7 +276,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.653977,
-     "path": "samples/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L5.webp",
+     "path": "samples/session1/PICO/2f997f58b6f4a3301941f5bb543c3b7f_L5.webp",
      "size": 787988
     },
     {
@@ -284,7 +284,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.621197,
-     "path": "samples/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L5.webp",
+     "path": "samples/session1/PULSE/2f997f58b6f4a3301941f5bb543c3b7f_L5.webp",
      "size": 765758
     },
     {
@@ -292,7 +292,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/2f997f58b6f4a3301941f5bb543c3b7f.webp",
+     "path": "samples/session1/GT/2f997f58b6f4a3301941f5bb543c3b7f.webp",
      "size": 799060,
      "is_reference": true
     }
@@ -304,7 +304,7 @@
    "session": 1,
    "width": 1512,
    "height": 2016,
-   "reference": "samples/GT/370fbecad58ace69f6dbca19a6957014.webp",
+   "reference": "samples/session1/GT/370fbecad58ace69f6dbca19a6957014.webp",
    "levels": [
     {
      "level": "L1",
@@ -358,7 +358,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.152214,
-     "path": "samples/PICO/370fbecad58ace69f6dbca19a6957014_L1.webp",
+     "path": "samples/session1/PICO/370fbecad58ace69f6dbca19a6957014_L1.webp",
      "size": 760236
     },
     {
@@ -366,7 +366,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.160536,
-     "path": "samples/PULSE/370fbecad58ace69f6dbca19a6957014_L1.webp",
+     "path": "samples/session1/PULSE/370fbecad58ace69f6dbca19a6957014_L1.webp",
      "size": 685888
     },
     {
@@ -374,7 +374,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.248722,
-     "path": "samples/PICO/370fbecad58ace69f6dbca19a6957014_L2.webp",
+     "path": "samples/session1/PICO/370fbecad58ace69f6dbca19a6957014_L2.webp",
      "size": 769230
     },
     {
@@ -382,7 +382,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.248328,
-     "path": "samples/PULSE/370fbecad58ace69f6dbca19a6957014_L2.webp",
+     "path": "samples/session1/PULSE/370fbecad58ace69f6dbca19a6957014_L2.webp",
      "size": 696186
     },
     {
@@ -390,7 +390,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.345115,
-     "path": "samples/PICO/370fbecad58ace69f6dbca19a6957014_L3.webp",
+     "path": "samples/session1/PICO/370fbecad58ace69f6dbca19a6957014_L3.webp",
      "size": 769848
     },
     {
@@ -398,7 +398,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.308196,
-     "path": "samples/PULSE/370fbecad58ace69f6dbca19a6957014_L3.webp",
+     "path": "samples/session1/PULSE/370fbecad58ace69f6dbca19a6957014_L3.webp",
      "size": 710072
     },
     {
@@ -406,7 +406,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.486786,
-     "path": "samples/PICO/370fbecad58ace69f6dbca19a6957014_L4.webp",
+     "path": "samples/session1/PICO/370fbecad58ace69f6dbca19a6957014_L4.webp",
      "size": 764888
     },
     {
@@ -414,7 +414,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.470487,
-     "path": "samples/PULSE/370fbecad58ace69f6dbca19a6957014_L4.webp",
+     "path": "samples/session1/PULSE/370fbecad58ace69f6dbca19a6957014_L4.webp",
      "size": 725662
     },
     {
@@ -422,7 +422,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.691623,
-     "path": "samples/PICO/370fbecad58ace69f6dbca19a6957014_L5.webp",
+     "path": "samples/session1/PICO/370fbecad58ace69f6dbca19a6957014_L5.webp",
      "size": 761574
     },
     {
@@ -430,7 +430,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.701515,
-     "path": "samples/PULSE/370fbecad58ace69f6dbca19a6957014_L5.webp",
+     "path": "samples/session1/PULSE/370fbecad58ace69f6dbca19a6957014_L5.webp",
      "size": 743188
     },
     {
@@ -438,7 +438,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/370fbecad58ace69f6dbca19a6957014.webp",
+     "path": "samples/session1/GT/370fbecad58ace69f6dbca19a6957014.webp",
      "size": 784984,
      "is_reference": true
     }
@@ -450,7 +450,7 @@
    "session": 2,
    "width": 1512,
    "height": 2016,
-   "reference": "samples/GT/e58eeecc69309177f30808d671d08a55.webp",
+   "reference": "samples/session2/GT/e58eeecc69309177f30808d671d08a55.webp",
    "levels": [
     {
      "level": "L1",
@@ -504,7 +504,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.247263,
-     "path": "samples/PICO/e58eeecc69309177f30808d671d08a55_L1.webp",
+     "path": "samples/session2/PICO/e58eeecc69309177f30808d671d08a55_L1.webp",
      "size": 894690
     },
     {
@@ -512,7 +512,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.230925,
-     "path": "samples/PULSE/e58eeecc69309177f30808d671d08a55_L1.webp",
+     "path": "samples/session2/PULSE/e58eeecc69309177f30808d671d08a55_L1.webp",
      "size": 820836
     },
     {
@@ -520,7 +520,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.289045,
-     "path": "samples/PICO/e58eeecc69309177f30808d671d08a55_L2.webp",
+     "path": "samples/session2/PICO/e58eeecc69309177f30808d671d08a55_L2.webp",
      "size": 890376
     },
     {
@@ -528,7 +528,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.322442,
-     "path": "samples/PULSE/e58eeecc69309177f30808d671d08a55_L2.webp",
+     "path": "samples/session2/PULSE/e58eeecc69309177f30808d671d08a55_L2.webp",
      "size": 837288
     },
     {
@@ -536,7 +536,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.39876,
-     "path": "samples/PICO/e58eeecc69309177f30808d671d08a55_L3.webp",
+     "path": "samples/session2/PICO/e58eeecc69309177f30808d671d08a55_L3.webp",
      "size": 889626
     },
     {
@@ -544,7 +544,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.382,
-     "path": "samples/PULSE/e58eeecc69309177f30808d671d08a55_L3.webp",
+     "path": "samples/session2/PULSE/e58eeecc69309177f30808d671d08a55_L3.webp",
      "size": 845174
     },
     {
@@ -552,7 +552,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.556251,
-     "path": "samples/PICO/e58eeecc69309177f30808d671d08a55_L4.webp",
+     "path": "samples/session2/PICO/e58eeecc69309177f30808d671d08a55_L4.webp",
      "size": 888684
     },
     {
@@ -560,7 +560,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.530799,
-     "path": "samples/PULSE/e58eeecc69309177f30808d671d08a55_L4.webp",
+     "path": "samples/session2/PULSE/e58eeecc69309177f30808d671d08a55_L4.webp",
      "size": 855764
     },
     {
@@ -568,7 +568,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.773371,
-     "path": "samples/PICO/e58eeecc69309177f30808d671d08a55_L5.webp",
+     "path": "samples/session2/PICO/e58eeecc69309177f30808d671d08a55_L5.webp",
      "size": 882158
     },
     {
@@ -576,7 +576,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.740722,
-     "path": "samples/PULSE/e58eeecc69309177f30808d671d08a55_L5.webp",
+     "path": "samples/session2/PULSE/e58eeecc69309177f30808d671d08a55_L5.webp",
      "size": 866748
     },
     {
@@ -584,7 +584,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/e58eeecc69309177f30808d671d08a55.webp",
+     "path": "samples/session2/GT/e58eeecc69309177f30808d671d08a55.webp",
      "size": 896858,
      "is_reference": true
     }
@@ -596,7 +596,7 @@
    "session": 2,
    "width": 1512,
    "height": 2016,
-   "reference": "samples/GT/6f05b342c398f3310f9d97a29a31037b.webp",
+   "reference": "samples/session2/GT/6f05b342c398f3310f9d97a29a31037b.webp",
    "levels": [
     {
      "level": "L1",
@@ -650,7 +650,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.202625,
-     "path": "samples/PICO/6f05b342c398f3310f9d97a29a31037b_L1.webp",
+     "path": "samples/session2/PICO/6f05b342c398f3310f9d97a29a31037b_L1.webp",
      "size": 1011606
     },
     {
@@ -658,7 +658,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.201573,
-     "path": "samples/PULSE/6f05b342c398f3310f9d97a29a31037b_L1.webp",
+     "path": "samples/session2/PULSE/6f05b342c398f3310f9d97a29a31037b_L1.webp",
      "size": 926740
     },
     {
@@ -666,7 +666,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.277728,
-     "path": "samples/PICO/6f05b342c398f3310f9d97a29a31037b_L2.webp",
+     "path": "samples/session2/PICO/6f05b342c398f3310f9d97a29a31037b_L2.webp",
      "size": 1020120
     },
     {
@@ -674,7 +674,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.303396,
-     "path": "samples/PULSE/6f05b342c398f3310f9d97a29a31037b_L2.webp",
+     "path": "samples/session2/PULSE/6f05b342c398f3310f9d97a29a31037b_L2.webp",
      "size": 946518
     },
     {
@@ -682,7 +682,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.440584,
-     "path": "samples/PICO/6f05b342c398f3310f9d97a29a31037b_L3.webp",
+     "path": "samples/session2/PICO/6f05b342c398f3310f9d97a29a31037b_L3.webp",
      "size": 1031970
     },
     {
@@ -690,7 +690,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.378249,
-     "path": "samples/PULSE/6f05b342c398f3310f9d97a29a31037b_L3.webp",
+     "path": "samples/session2/PULSE/6f05b342c398f3310f9d97a29a31037b_L3.webp",
      "size": 969658
     },
     {
@@ -698,7 +698,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.603534,
-     "path": "samples/PICO/6f05b342c398f3310f9d97a29a31037b_L4.webp",
+     "path": "samples/session2/PICO/6f05b342c398f3310f9d97a29a31037b_L4.webp",
      "size": 1036422
     },
     {
@@ -706,7 +706,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.588454,
-     "path": "samples/PULSE/6f05b342c398f3310f9d97a29a31037b_L4.webp",
+     "path": "samples/session2/PULSE/6f05b342c398f3310f9d97a29a31037b_L4.webp",
      "size": 999936
     },
     {
@@ -714,7 +714,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.851896,
-     "path": "samples/PICO/6f05b342c398f3310f9d97a29a31037b_L5.webp",
+     "path": "samples/session2/PICO/6f05b342c398f3310f9d97a29a31037b_L5.webp",
      "size": 1038942
     },
     {
@@ -722,7 +722,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.895776,
-     "path": "samples/PULSE/6f05b342c398f3310f9d97a29a31037b_L5.webp",
+     "path": "samples/session2/PULSE/6f05b342c398f3310f9d97a29a31037b_L5.webp",
      "size": 1015074
     },
     {
@@ -730,7 +730,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/6f05b342c398f3310f9d97a29a31037b.webp",
+     "path": "samples/session2/GT/6f05b342c398f3310f9d97a29a31037b.webp",
      "size": 1039508,
      "is_reference": true
     }
@@ -742,7 +742,7 @@
    "session": 2,
    "width": 1512,
    "height": 2016,
-   "reference": "samples/GT/bf5c2516006cade6a0369cf28395f80d.webp",
+   "reference": "samples/session2/GT/bf5c2516006cade6a0369cf28395f80d.webp",
    "levels": [
     {
      "level": "L1",
@@ -796,7 +796,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.295354,
-     "path": "samples/PICO/bf5c2516006cade6a0369cf28395f80d_L1.webp",
+     "path": "samples/session2/PICO/bf5c2516006cade6a0369cf28395f80d_L1.webp",
      "size": 1239840
     },
     {
@@ -804,7 +804,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.299044,
-     "path": "samples/PULSE/bf5c2516006cade6a0369cf28395f80d_L1.webp",
+     "path": "samples/session2/PULSE/bf5c2516006cade6a0369cf28395f80d_L1.webp",
      "size": 1146260
     },
     {
@@ -812,7 +812,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.398823,
-     "path": "samples/PICO/bf5c2516006cade6a0369cf28395f80d_L2.webp",
+     "path": "samples/session2/PICO/bf5c2516006cade6a0369cf28395f80d_L2.webp",
      "size": 1238568
     },
     {
@@ -820,7 +820,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.421233,
-     "path": "samples/PULSE/bf5c2516006cade6a0369cf28395f80d_L2.webp",
+     "path": "samples/session2/PULSE/bf5c2516006cade6a0369cf28395f80d_L2.webp",
      "size": 1159146
     },
     {
@@ -828,7 +828,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.541344,
-     "path": "samples/PICO/bf5c2516006cade6a0369cf28395f80d_L3.webp",
+     "path": "samples/session2/PICO/bf5c2516006cade6a0369cf28395f80d_L3.webp",
      "size": 1235160
     },
     {
@@ -836,7 +836,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.500021,
-     "path": "samples/PULSE/bf5c2516006cade6a0369cf28395f80d_L3.webp",
+     "path": "samples/session2/PULSE/bf5c2516006cade6a0369cf28395f80d_L3.webp",
      "size": 1169968
     },
     {
@@ -844,7 +844,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.746811,
-     "path": "samples/PICO/bf5c2516006cade6a0369cf28395f80d_L4.webp",
+     "path": "samples/session2/PICO/bf5c2516006cade6a0369cf28395f80d_L4.webp",
      "size": 1233560
     },
     {
@@ -852,7 +852,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.705748,
-     "path": "samples/PULSE/bf5c2516006cade6a0369cf28395f80d_L4.webp",
+     "path": "samples/session2/PULSE/bf5c2516006cade6a0369cf28395f80d_L4.webp",
      "size": 1181948
     },
     {
@@ -860,7 +860,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 1.042331,
-     "path": "samples/PICO/bf5c2516006cade6a0369cf28395f80d_L5.webp",
+     "path": "samples/session2/PICO/bf5c2516006cade6a0369cf28395f80d_L5.webp",
      "size": 1227760
     },
     {
@@ -868,7 +868,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.999577,
-     "path": "samples/PULSE/bf5c2516006cade6a0369cf28395f80d_L5.webp",
+     "path": "samples/session2/PULSE/bf5c2516006cade6a0369cf28395f80d_L5.webp",
      "size": 1194978
     },
     {
@@ -876,7 +876,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/bf5c2516006cade6a0369cf28395f80d.webp",
+     "path": "samples/session2/GT/bf5c2516006cade6a0369cf28395f80d.webp",
      "size": 1235836,
      "is_reference": true
     }
@@ -888,7 +888,7 @@
    "session": 1,
    "width": 2016,
    "height": 1512,
-   "reference": "samples/GT/937c4977c0e2fb4ca5ff26e7f9b63702.webp",
+   "reference": "samples/session1/GT/937c4977c0e2fb4ca5ff26e7f9b63702.webp",
    "levels": [
     {
      "level": "L1",
@@ -942,7 +942,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.155384,
-     "path": "samples/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L1.webp",
+     "path": "samples/session1/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L1.webp",
      "size": 836210
     },
     {
@@ -950,7 +950,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.145678,
-     "path": "samples/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L1.webp",
+     "path": "samples/session1/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L1.webp",
      "size": 760710
     },
     {
@@ -958,7 +958,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.210341,
-     "path": "samples/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L2.webp",
+     "path": "samples/session1/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L2.webp",
      "size": 839438
     },
     {
@@ -966,7 +966,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.223941,
-     "path": "samples/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L2.webp",
+     "path": "samples/session1/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L2.webp",
      "size": 777924
     },
     {
@@ -974,7 +974,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.286714,
-     "path": "samples/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L3.webp",
+     "path": "samples/session1/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L3.webp",
      "size": 837248
     },
     {
@@ -982,7 +982,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.27798,
-     "path": "samples/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L3.webp",
+     "path": "samples/session1/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L3.webp",
      "size": 786774
     },
     {
@@ -990,7 +990,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.401993,
-     "path": "samples/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L4.webp",
+     "path": "samples/session1/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L4.webp",
      "size": 837526
     },
     {
@@ -998,7 +998,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.415856,
-     "path": "samples/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L4.webp",
+     "path": "samples/session1/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L4.webp",
      "size": 797182
     },
     {
@@ -1006,7 +1006,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.5714,
-     "path": "samples/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L5.webp",
+     "path": "samples/session1/PICO/937c4977c0e2fb4ca5ff26e7f9b63702_L5.webp",
      "size": 839374
     },
     {
@@ -1014,7 +1014,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.607067,
-     "path": "samples/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L5.webp",
+     "path": "samples/session1/PULSE/937c4977c0e2fb4ca5ff26e7f9b63702_L5.webp",
      "size": 802564
     },
     {
@@ -1022,7 +1022,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/937c4977c0e2fb4ca5ff26e7f9b63702.webp",
+     "path": "samples/session1/GT/937c4977c0e2fb4ca5ff26e7f9b63702.webp",
      "size": 857896,
      "is_reference": true
     }
@@ -1034,7 +1034,7 @@
    "session": 1,
    "width": 2016,
    "height": 1512,
-   "reference": "samples/GT/9b5705c33365f295bb607d380dd53994.webp",
+   "reference": "samples/session1/GT/9b5705c33365f295bb607d380dd53994.webp",
    "levels": [
     {
      "level": "L1",
@@ -1088,7 +1088,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.206173,
-     "path": "samples/PICO/9b5705c33365f295bb607d380dd53994_L1.webp",
+     "path": "samples/session1/PICO/9b5705c33365f295bb607d380dd53994_L1.webp",
      "size": 811370
     },
     {
@@ -1096,7 +1096,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.192046,
-     "path": "samples/PULSE/9b5705c33365f295bb607d380dd53994_L1.webp",
+     "path": "samples/session1/PULSE/9b5705c33365f295bb607d380dd53994_L1.webp",
      "size": 733572
     },
     {
@@ -1104,7 +1104,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.243935,
-     "path": "samples/PICO/9b5705c33365f295bb607d380dd53994_L2.webp",
+     "path": "samples/session1/PICO/9b5705c33365f295bb607d380dd53994_L2.webp",
      "size": 811394
     },
     {
@@ -1112,7 +1112,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.276032,
-     "path": "samples/PULSE/9b5705c33365f295bb607d380dd53994_L2.webp",
+     "path": "samples/session1/PULSE/9b5705c33365f295bb607d380dd53994_L2.webp",
      "size": 740484
     },
     {
@@ -1120,7 +1120,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.342616,
-     "path": "samples/PICO/9b5705c33365f295bb607d380dd53994_L3.webp",
+     "path": "samples/session1/PICO/9b5705c33365f295bb607d380dd53994_L3.webp",
      "size": 809266
     },
     {
@@ -1128,7 +1128,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.331053,
-     "path": "samples/PULSE/9b5705c33365f295bb607d380dd53994_L3.webp",
+     "path": "samples/session1/PULSE/9b5705c33365f295bb607d380dd53994_L3.webp",
      "size": 770084
     },
     {
@@ -1136,7 +1136,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.493378,
-     "path": "samples/PICO/9b5705c33365f295bb607d380dd53994_L4.webp",
+     "path": "samples/session1/PICO/9b5705c33365f295bb607d380dd53994_L4.webp",
      "size": 806494
     },
     {
@@ -1144,7 +1144,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.476881,
-     "path": "samples/PULSE/9b5705c33365f295bb607d380dd53994_L4.webp",
+     "path": "samples/session1/PULSE/9b5705c33365f295bb607d380dd53994_L4.webp",
      "size": 778246
     },
     {
@@ -1152,7 +1152,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.705334,
-     "path": "samples/PICO/9b5705c33365f295bb607d380dd53994_L5.webp",
+     "path": "samples/session1/PICO/9b5705c33365f295bb607d380dd53994_L5.webp",
      "size": 807706
     },
     {
@@ -1160,7 +1160,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.690208,
-     "path": "samples/PULSE/9b5705c33365f295bb607d380dd53994_L5.webp",
+     "path": "samples/session1/PULSE/9b5705c33365f295bb607d380dd53994_L5.webp",
      "size": 789078
     },
     {
@@ -1168,7 +1168,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/9b5705c33365f295bb607d380dd53994.webp",
+     "path": "samples/session1/GT/9b5705c33365f295bb607d380dd53994.webp",
      "size": 840950,
      "is_reference": true
     }
@@ -1180,7 +1180,7 @@
    "session": 2,
    "width": 2016,
    "height": 1512,
-   "reference": "samples/GT/d78b363974ac79908b79012f48de715d.webp",
+   "reference": "samples/session2/GT/d78b363974ac79908b79012f48de715d.webp",
    "levels": [
     {
      "level": "L1",
@@ -1234,7 +1234,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.222613,
-     "path": "samples/PICO/d78b363974ac79908b79012f48de715d_L1.webp",
+     "path": "samples/session2/PICO/d78b363974ac79908b79012f48de715d_L1.webp",
      "size": 781270
     },
     {
@@ -1242,7 +1242,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.230867,
-     "path": "samples/PULSE/d78b363974ac79908b79012f48de715d_L1.webp",
+     "path": "samples/session2/PULSE/d78b363974ac79908b79012f48de715d_L1.webp",
      "size": 708210
     },
     {
@@ -1250,7 +1250,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.29674,
-     "path": "samples/PICO/d78b363974ac79908b79012f48de715d_L2.webp",
+     "path": "samples/session2/PICO/d78b363974ac79908b79012f48de715d_L2.webp",
      "size": 772412
     },
     {
@@ -1258,7 +1258,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.324777,
-     "path": "samples/PULSE/d78b363974ac79908b79012f48de715d_L2.webp",
+     "path": "samples/session2/PULSE/d78b363974ac79908b79012f48de715d_L2.webp",
      "size": 721898
     },
     {
@@ -1266,7 +1266,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.404061,
-     "path": "samples/PICO/d78b363974ac79908b79012f48de715d_L3.webp",
+     "path": "samples/session2/PICO/d78b363974ac79908b79012f48de715d_L3.webp",
      "size": 768576
     },
     {
@@ -1274,7 +1274,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.382333,
-     "path": "samples/PULSE/d78b363974ac79908b79012f48de715d_L3.webp",
+     "path": "samples/session2/PULSE/d78b363974ac79908b79012f48de715d_L3.webp",
      "size": 729498
     },
     {
@@ -1282,7 +1282,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.555737,
-     "path": "samples/PICO/d78b363974ac79908b79012f48de715d_L4.webp",
+     "path": "samples/session2/PICO/d78b363974ac79908b79012f48de715d_L4.webp",
      "size": 769198
     },
     {
@@ -1290,7 +1290,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.519219,
-     "path": "samples/PULSE/d78b363974ac79908b79012f48de715d_L4.webp",
+     "path": "samples/session2/PULSE/d78b363974ac79908b79012f48de715d_L4.webp",
      "size": 739528
     },
     {
@@ -1298,7 +1298,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.756942,
-     "path": "samples/PICO/d78b363974ac79908b79012f48de715d_L5.webp",
+     "path": "samples/session2/PICO/d78b363974ac79908b79012f48de715d_L5.webp",
      "size": 765514
     },
     {
@@ -1306,7 +1306,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.695339,
-     "path": "samples/PULSE/d78b363974ac79908b79012f48de715d_L5.webp",
+     "path": "samples/session2/PULSE/d78b363974ac79908b79012f48de715d_L5.webp",
      "size": 749280
     },
     {
@@ -1314,7 +1314,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/d78b363974ac79908b79012f48de715d.webp",
+     "path": "samples/session2/GT/d78b363974ac79908b79012f48de715d.webp",
      "size": 766074,
      "is_reference": true
     }
@@ -1326,7 +1326,7 @@
    "session": 2,
    "width": 2016,
    "height": 1512,
-   "reference": "samples/GT/c1665c556bd2ac16fa7337bc12842980.webp",
+   "reference": "samples/session2/GT/c1665c556bd2ac16fa7337bc12842980.webp",
    "levels": [
     {
      "level": "L1",
@@ -1380,7 +1380,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.260028,
-     "path": "samples/PICO/c1665c556bd2ac16fa7337bc12842980_L1.webp",
+     "path": "samples/session2/PICO/c1665c556bd2ac16fa7337bc12842980_L1.webp",
      "size": 1107070
     },
     {
@@ -1388,7 +1388,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.277707,
-     "path": "samples/PULSE/c1665c556bd2ac16fa7337bc12842980_L1.webp",
+     "path": "samples/session2/PULSE/c1665c556bd2ac16fa7337bc12842980_L1.webp",
      "size": 955922
     },
     {
@@ -1396,7 +1396,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.394046,
-     "path": "samples/PICO/c1665c556bd2ac16fa7337bc12842980_L2.webp",
+     "path": "samples/session2/PICO/c1665c556bd2ac16fa7337bc12842980_L2.webp",
      "size": 1105308
     },
     {
@@ -1404,7 +1404,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.345322,
-     "path": "samples/PULSE/c1665c556bd2ac16fa7337bc12842980_L2.webp",
+     "path": "samples/session2/PULSE/c1665c556bd2ac16fa7337bc12842980_L2.webp",
      "size": 974790
     },
     {
@@ -1412,7 +1412,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.452751,
-     "path": "samples/PICO/c1665c556bd2ac16fa7337bc12842980_L3.webp",
+     "path": "samples/session2/PICO/c1665c556bd2ac16fa7337bc12842980_L3.webp",
      "size": 1106748
     },
     {
@@ -1420,7 +1420,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.517952,
-     "path": "samples/PULSE/c1665c556bd2ac16fa7337bc12842980_L3.webp",
+     "path": "samples/session2/PULSE/c1665c556bd2ac16fa7337bc12842980_L3.webp",
      "size": 1012172
     },
     {
@@ -1428,7 +1428,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.621034,
-     "path": "samples/PICO/c1665c556bd2ac16fa7337bc12842980_L4.webp",
+     "path": "samples/session2/PICO/c1665c556bd2ac16fa7337bc12842980_L4.webp",
      "size": 1110118
     },
     {
@@ -1436,7 +1436,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.625635,
-     "path": "samples/PULSE/c1665c556bd2ac16fa7337bc12842980_L4.webp",
+     "path": "samples/session2/PULSE/c1665c556bd2ac16fa7337bc12842980_L4.webp",
      "size": 1034624
     },
     {
@@ -1444,7 +1444,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.871507,
-     "path": "samples/PICO/c1665c556bd2ac16fa7337bc12842980_L5.webp",
+     "path": "samples/session2/PICO/c1665c556bd2ac16fa7337bc12842980_L5.webp",
      "size": 1105534
     },
     {
@@ -1452,7 +1452,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.872591,
-     "path": "samples/PULSE/c1665c556bd2ac16fa7337bc12842980_L5.webp",
+     "path": "samples/session2/PULSE/c1665c556bd2ac16fa7337bc12842980_L5.webp",
      "size": 1050746
     },
     {
@@ -1460,7 +1460,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/c1665c556bd2ac16fa7337bc12842980.webp",
+     "path": "samples/session2/GT/c1665c556bd2ac16fa7337bc12842980.webp",
      "size": 1131630,
      "is_reference": true
     }
@@ -1472,7 +1472,7 @@
    "session": 1,
    "width": 1368,
    "height": 2048,
-   "reference": "samples/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
+   "reference": "samples/session1/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
    "levels": [
     {
      "level": "L1",
@@ -1526,7 +1526,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.096083,
-     "path": "samples/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
+     "path": "samples/session1/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
      "size": 378864
     },
     {
@@ -1534,7 +1534,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.095366,
-     "path": "samples/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
+     "path": "samples/session1/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
      "size": 365486
     },
     {
@@ -1542,7 +1542,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.121336,
-     "path": "samples/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L2.webp",
+     "path": "samples/session1/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L2.webp",
      "size": 384362
     },
     {
@@ -1550,7 +1550,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.13193,
-     "path": "samples/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L2.webp",
+     "path": "samples/session1/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L2.webp",
      "size": 370506
     },
     {
@@ -1558,7 +1558,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.157943,
-     "path": "samples/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L3.webp",
+     "path": "samples/session1/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L3.webp",
      "size": 386752
     },
     {
@@ -1566,7 +1566,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.184413,
-     "path": "samples/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L3.webp",
+     "path": "samples/session1/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L3.webp",
      "size": 374426
     },
     {
@@ -1574,7 +1574,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.215372,
-     "path": "samples/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L4.webp",
+     "path": "samples/session1/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L4.webp",
      "size": 390600
     },
     {
@@ -1582,7 +1582,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.216943,
-     "path": "samples/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L4.webp",
+     "path": "samples/session1/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L4.webp",
      "size": 376602
     },
     {
@@ -1590,7 +1590,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.30372,
-     "path": "samples/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L5.webp",
+     "path": "samples/session1/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L5.webp",
      "size": 394774
     },
     {
@@ -1598,7 +1598,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.315615,
-     "path": "samples/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L5.webp",
+     "path": "samples/session1/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L5.webp",
      "size": 380578
     },
     {
@@ -1606,7 +1606,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
+     "path": "samples/session1/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
      "size": 397452,
      "is_reference": true
     }
@@ -1618,7 +1618,7 @@
    "session": 1,
    "width": 1352,
    "height": 2032,
-   "reference": "samples/GT/6bb37f3b828386461d1de3ee5f90576a.webp",
+   "reference": "samples/session1/GT/6bb37f3b828386461d1de3ee5f90576a.webp",
    "levels": [
     {
      "level": "L1",
@@ -1672,7 +1672,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.123215,
-     "path": "samples/PICO/6bb37f3b828386461d1de3ee5f90576a_L1.webp",
+     "path": "samples/session1/PICO/6bb37f3b828386461d1de3ee5f90576a_L1.webp",
      "size": 439150
     },
     {
@@ -1680,7 +1680,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.128876,
-     "path": "samples/PULSE/6bb37f3b828386461d1de3ee5f90576a_L1.webp",
+     "path": "samples/session1/PULSE/6bb37f3b828386461d1de3ee5f90576a_L1.webp",
      "size": 419950
     },
     {
@@ -1688,7 +1688,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.18559,
-     "path": "samples/PICO/6bb37f3b828386461d1de3ee5f90576a_L2.webp",
+     "path": "samples/session1/PICO/6bb37f3b828386461d1de3ee5f90576a_L2.webp",
      "size": 435364
     },
     {
@@ -1696,7 +1696,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.178936,
-     "path": "samples/PULSE/6bb37f3b828386461d1de3ee5f90576a_L2.webp",
+     "path": "samples/session1/PULSE/6bb37f3b828386461d1de3ee5f90576a_L2.webp",
      "size": 430084
     },
     {
@@ -1704,7 +1704,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.217773,
-     "path": "samples/PICO/6bb37f3b828386461d1de3ee5f90576a_L3.webp",
+     "path": "samples/session1/PICO/6bb37f3b828386461d1de3ee5f90576a_L3.webp",
      "size": 437778
     },
     {
@@ -1712,7 +1712,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.257956,
-     "path": "samples/PULSE/6bb37f3b828386461d1de3ee5f90576a_L3.webp",
+     "path": "samples/session1/PULSE/6bb37f3b828386461d1de3ee5f90576a_L3.webp",
      "size": 428936
     },
     {
@@ -1720,7 +1720,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.310456,
-     "path": "samples/PICO/6bb37f3b828386461d1de3ee5f90576a_L4.webp",
+     "path": "samples/session1/PICO/6bb37f3b828386461d1de3ee5f90576a_L4.webp",
      "size": 441096
     },
     {
@@ -1728,7 +1728,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.305302,
-     "path": "samples/PULSE/6bb37f3b828386461d1de3ee5f90576a_L4.webp",
+     "path": "samples/session1/PULSE/6bb37f3b828386461d1de3ee5f90576a_L4.webp",
      "size": 429556
     },
     {
@@ -1736,7 +1736,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.440936,
-     "path": "samples/PICO/6bb37f3b828386461d1de3ee5f90576a_L5.webp",
+     "path": "samples/session1/PICO/6bb37f3b828386461d1de3ee5f90576a_L5.webp",
      "size": 441146
     },
     {
@@ -1744,7 +1744,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.444017,
-     "path": "samples/PULSE/6bb37f3b828386461d1de3ee5f90576a_L5.webp",
+     "path": "samples/session1/PULSE/6bb37f3b828386461d1de3ee5f90576a_L5.webp",
      "size": 431368
     },
     {
@@ -1752,7 +1752,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/6bb37f3b828386461d1de3ee5f90576a.webp",
+     "path": "samples/session1/GT/6bb37f3b828386461d1de3ee5f90576a.webp",
      "size": 466608,
      "is_reference": true
     }
@@ -1764,7 +1764,7 @@
    "session": 1,
    "width": 1365,
    "height": 2048,
-   "reference": "samples/GT/7a663d483f843a589bc41698ce3257e7.webp",
+   "reference": "samples/session1/GT/7a663d483f843a589bc41698ce3257e7.webp",
    "levels": [
     {
      "level": "L1",
@@ -1818,7 +1818,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.117425,
-     "path": "samples/PICO/7a663d483f843a589bc41698ce3257e7_L1.webp",
+     "path": "samples/session1/PICO/7a663d483f843a589bc41698ce3257e7_L1.webp",
      "size": 423768
     },
     {
@@ -1826,7 +1826,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.120264,
-     "path": "samples/PULSE/7a663d483f843a589bc41698ce3257e7_L1.webp",
+     "path": "samples/session1/PULSE/7a663d483f843a589bc41698ce3257e7_L1.webp",
      "size": 392252
     },
     {
@@ -1834,7 +1834,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.158439,
-     "path": "samples/PICO/7a663d483f843a589bc41698ce3257e7_L2.webp",
+     "path": "samples/session1/PICO/7a663d483f843a589bc41698ce3257e7_L2.webp",
      "size": 424830
     },
     {
@@ -1842,7 +1842,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.18224,
-     "path": "samples/PULSE/7a663d483f843a589bc41698ce3257e7_L2.webp",
+     "path": "samples/session1/PULSE/7a663d483f843a589bc41698ce3257e7_L2.webp",
      "size": 397392
     },
     {
@@ -1850,7 +1850,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.256882,
-     "path": "samples/PICO/7a663d483f843a589bc41698ce3257e7_L3.webp",
+     "path": "samples/session1/PICO/7a663d483f843a589bc41698ce3257e7_L3.webp",
      "size": 423222
     },
     {
@@ -1858,7 +1858,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.226445,
-     "path": "samples/PULSE/7a663d483f843a589bc41698ce3257e7_L3.webp",
+     "path": "samples/session1/PULSE/7a663d483f843a589bc41698ce3257e7_L3.webp",
      "size": 399618
     },
     {
@@ -1866,7 +1866,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.360122,
-     "path": "samples/PICO/7a663d483f843a589bc41698ce3257e7_L4.webp",
+     "path": "samples/session1/PICO/7a663d483f843a589bc41698ce3257e7_L4.webp",
      "size": 415024
     },
     {
@@ -1874,7 +1874,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.342082,
-     "path": "samples/PULSE/7a663d483f843a589bc41698ce3257e7_L4.webp",
+     "path": "samples/session1/PULSE/7a663d483f843a589bc41698ce3257e7_L4.webp",
      "size": 394530
     },
     {
@@ -1882,7 +1882,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.504341,
-     "path": "samples/PICO/7a663d483f843a589bc41698ce3257e7_L5.webp",
+     "path": "samples/session1/PICO/7a663d483f843a589bc41698ce3257e7_L5.webp",
      "size": 416566
     },
     {
@@ -1890,7 +1890,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.504067,
-     "path": "samples/PULSE/7a663d483f843a589bc41698ce3257e7_L5.webp",
+     "path": "samples/session1/PULSE/7a663d483f843a589bc41698ce3257e7_L5.webp",
      "size": 402994
     },
     {
@@ -1898,7 +1898,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/7a663d483f843a589bc41698ce3257e7.webp",
+     "path": "samples/session1/GT/7a663d483f843a589bc41698ce3257e7.webp",
      "size": 413890,
      "is_reference": true
     }
@@ -1910,7 +1910,7 @@
    "session": 2,
    "width": 1365,
    "height": 2048,
-   "reference": "samples/GT/7b15bd76c8b0d936178672036648c8e6.webp",
+   "reference": "samples/session2/GT/7b15bd76c8b0d936178672036648c8e6.webp",
    "levels": [
     {
      "level": "L1",
@@ -1964,7 +1964,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.151079,
-     "path": "samples/PICO/7b15bd76c8b0d936178672036648c8e6_L1.webp",
+     "path": "samples/session2/PICO/7b15bd76c8b0d936178672036648c8e6_L1.webp",
      "size": 789376
     },
     {
@@ -1972,7 +1972,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.161101,
-     "path": "samples/PULSE/7b15bd76c8b0d936178672036648c8e6_L1.webp",
+     "path": "samples/session2/PULSE/7b15bd76c8b0d936178672036648c8e6_L1.webp",
      "size": 762704
     },
     {
@@ -1980,7 +1980,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.201514,
-     "path": "samples/PICO/7b15bd76c8b0d936178672036648c8e6_L2.webp",
+     "path": "samples/session2/PICO/7b15bd76c8b0d936178672036648c8e6_L2.webp",
      "size": 801564
     },
     {
@@ -1988,7 +1988,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.203569,
-     "path": "samples/PULSE/7b15bd76c8b0d936178672036648c8e6_L2.webp",
+     "path": "samples/session2/PULSE/7b15bd76c8b0d936178672036648c8e6_L2.webp",
      "size": 769992
     },
     {
@@ -1996,7 +1996,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.312995,
-     "path": "samples/PICO/7b15bd76c8b0d936178672036648c8e6_L3.webp",
+     "path": "samples/session2/PICO/7b15bd76c8b0d936178672036648c8e6_L3.webp",
      "size": 811628
     },
     {
@@ -2004,7 +2004,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.322765,
-     "path": "samples/PULSE/7b15bd76c8b0d936178672036648c8e6_L3.webp",
+     "path": "samples/session2/PULSE/7b15bd76c8b0d936178672036648c8e6_L3.webp",
      "size": 784116
     },
     {
@@ -2012,7 +2012,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.427349,
-     "path": "samples/PICO/7b15bd76c8b0d936178672036648c8e6_L4.webp",
+     "path": "samples/session2/PICO/7b15bd76c8b0d936178672036648c8e6_L4.webp",
      "size": 816358
     },
     {
@@ -2020,7 +2020,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.394099,
-     "path": "samples/PULSE/7b15bd76c8b0d936178672036648c8e6_L4.webp",
+     "path": "samples/session2/PULSE/7b15bd76c8b0d936178672036648c8e6_L4.webp",
      "size": 786572
     },
     {
@@ -2028,7 +2028,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.595561,
-     "path": "samples/PICO/7b15bd76c8b0d936178672036648c8e6_L5.webp",
+     "path": "samples/session2/PICO/7b15bd76c8b0d936178672036648c8e6_L5.webp",
      "size": 818186
     },
     {
@@ -2036,7 +2036,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.571377,
-     "path": "samples/PULSE/7b15bd76c8b0d936178672036648c8e6_L5.webp",
+     "path": "samples/session2/PULSE/7b15bd76c8b0d936178672036648c8e6_L5.webp",
      "size": 791624
     },
     {
@@ -2044,7 +2044,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/7b15bd76c8b0d936178672036648c8e6.webp",
+     "path": "samples/session2/GT/7b15bd76c8b0d936178672036648c8e6.webp",
      "size": 833012,
      "is_reference": true
     }
@@ -2056,7 +2056,7 @@
    "session": 2,
    "width": 1152,
    "height": 2048,
-   "reference": "samples/GT/2aa4494e6e844cfe6b42212568410073.webp",
+   "reference": "samples/session2/GT/2aa4494e6e844cfe6b42212568410073.webp",
    "levels": [
     {
      "level": "L1",
@@ -2110,7 +2110,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.185876,
-     "path": "samples/PICO/2aa4494e6e844cfe6b42212568410073_L1.webp",
+     "path": "samples/session2/PICO/2aa4494e6e844cfe6b42212568410073_L1.webp",
      "size": 631788
     },
     {
@@ -2118,7 +2118,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.177392,
-     "path": "samples/PULSE/2aa4494e6e844cfe6b42212568410073_L1.webp",
+     "path": "samples/session2/PULSE/2aa4494e6e844cfe6b42212568410073_L1.webp",
      "size": 588790
     },
     {
@@ -2126,7 +2126,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.237512,
-     "path": "samples/PICO/2aa4494e6e844cfe6b42212568410073_L2.webp",
+     "path": "samples/session2/PICO/2aa4494e6e844cfe6b42212568410073_L2.webp",
      "size": 629602
     },
     {
@@ -2134,7 +2134,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.251346,
-     "path": "samples/PULSE/2aa4494e6e844cfe6b42212568410073_L2.webp",
+     "path": "samples/session2/PULSE/2aa4494e6e844cfe6b42212568410073_L2.webp",
      "size": 594656
     },
     {
@@ -2142,7 +2142,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.360925,
-     "path": "samples/PICO/2aa4494e6e844cfe6b42212568410073_L3.webp",
+     "path": "samples/session2/PICO/2aa4494e6e844cfe6b42212568410073_L3.webp",
      "size": 628332
     },
     {
@@ -2150,7 +2150,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.364607,
-     "path": "samples/PULSE/2aa4494e6e844cfe6b42212568410073_L3.webp",
+     "path": "samples/session2/PULSE/2aa4494e6e844cfe6b42212568410073_L3.webp",
      "size": 603124
     },
     {
@@ -2158,7 +2158,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.487769,
-     "path": "samples/PICO/2aa4494e6e844cfe6b42212568410073_L4.webp",
+     "path": "samples/session2/PICO/2aa4494e6e844cfe6b42212568410073_L4.webp",
      "size": 627300
     },
     {
@@ -2166,7 +2166,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.43217,
-     "path": "samples/PULSE/2aa4494e6e844cfe6b42212568410073_L4.webp",
+     "path": "samples/session2/PULSE/2aa4494e6e844cfe6b42212568410073_L4.webp",
      "size": 606374
     },
     {
@@ -2174,7 +2174,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.669857,
-     "path": "samples/PICO/2aa4494e6e844cfe6b42212568410073_L5.webp",
+     "path": "samples/session2/PICO/2aa4494e6e844cfe6b42212568410073_L5.webp",
      "size": 627382
     },
     {
@@ -2182,7 +2182,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.612583,
-     "path": "samples/PULSE/2aa4494e6e844cfe6b42212568410073_L5.webp",
+     "path": "samples/session2/PULSE/2aa4494e6e844cfe6b42212568410073_L5.webp",
      "size": 612344
     },
     {
@@ -2190,7 +2190,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/2aa4494e6e844cfe6b42212568410073.webp",
+     "path": "samples/session2/GT/2aa4494e6e844cfe6b42212568410073.webp",
      "size": 632610,
      "is_reference": true
     }
@@ -2202,7 +2202,7 @@
    "session": 2,
    "width": 1152,
    "height": 2048,
-   "reference": "samples/GT/26f350af0f6ee2fb314606ebc2b56e56.webp",
+   "reference": "samples/session2/GT/26f350af0f6ee2fb314606ebc2b56e56.webp",
    "levels": [
     {
      "level": "L1",
@@ -2256,7 +2256,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.225033,
-     "path": "samples/PICO/26f350af0f6ee2fb314606ebc2b56e56_L1.webp",
+     "path": "samples/session2/PICO/26f350af0f6ee2fb314606ebc2b56e56_L1.webp",
      "size": 965140
     },
     {
@@ -2264,7 +2264,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.220184,
-     "path": "samples/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L1.webp",
+     "path": "samples/session2/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L1.webp",
      "size": 894752
     },
     {
@@ -2272,7 +2272,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.30168,
-     "path": "samples/PICO/26f350af0f6ee2fb314606ebc2b56e56_L2.webp",
+     "path": "samples/session2/PICO/26f350af0f6ee2fb314606ebc2b56e56_L2.webp",
      "size": 969308
     },
     {
@@ -2280,7 +2280,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.321825,
-     "path": "samples/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L2.webp",
+     "path": "samples/session2/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L2.webp",
      "size": 906298
     },
     {
@@ -2288,7 +2288,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.413035,
-     "path": "samples/PICO/26f350af0f6ee2fb314606ebc2b56e56_L3.webp",
+     "path": "samples/session2/PICO/26f350af0f6ee2fb314606ebc2b56e56_L3.webp",
      "size": 969566
     },
     {
@@ -2296,7 +2296,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.485613,
-     "path": "samples/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L3.webp",
+     "path": "samples/session2/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L3.webp",
      "size": 920922
     },
     {
@@ -2304,7 +2304,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.67904,
-     "path": "samples/PICO/26f350af0f6ee2fb314606ebc2b56e56_L4.webp",
+     "path": "samples/session2/PICO/26f350af0f6ee2fb314606ebc2b56e56_L4.webp",
      "size": 975540
     },
     {
@@ -2312,7 +2312,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.594604,
-     "path": "samples/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L4.webp",
+     "path": "samples/session2/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L4.webp",
      "size": 924906
     },
     {
@@ -2320,7 +2320,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.96912,
-     "path": "samples/PICO/26f350af0f6ee2fb314606ebc2b56e56_L5.webp",
+     "path": "samples/session2/PICO/26f350af0f6ee2fb314606ebc2b56e56_L5.webp",
      "size": 974470
     },
     {
@@ -2328,7 +2328,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.884213,
-     "path": "samples/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L5.webp",
+     "path": "samples/session2/PULSE/26f350af0f6ee2fb314606ebc2b56e56_L5.webp",
      "size": 937596
     },
     {
@@ -2336,7 +2336,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/26f350af0f6ee2fb314606ebc2b56e56.webp",
+     "path": "samples/session2/GT/26f350af0f6ee2fb314606ebc2b56e56.webp",
      "size": 988128,
      "is_reference": true
     }
@@ -2348,7 +2348,7 @@
    "session": 1,
    "width": 2048,
    "height": 1365,
-   "reference": "samples/GT/e569c0814762e9c6b072b875e89680f7.webp",
+   "reference": "samples/session1/GT/e569c0814762e9c6b072b875e89680f7.webp",
    "levels": [
     {
      "level": "L1",
@@ -2402,7 +2402,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.099167,
-     "path": "samples/PICO/e569c0814762e9c6b072b875e89680f7_L1.webp",
+     "path": "samples/session1/PICO/e569c0814762e9c6b072b875e89680f7_L1.webp",
      "size": 241542
     },
     {
@@ -2410,7 +2410,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.101016,
-     "path": "samples/PULSE/e569c0814762e9c6b072b875e89680f7_L1.webp",
+     "path": "samples/session1/PULSE/e569c0814762e9c6b072b875e89680f7_L1.webp",
      "size": 231822
     },
     {
@@ -2418,7 +2418,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.127166,
-     "path": "samples/PICO/e569c0814762e9c6b072b875e89680f7_L2.webp",
+     "path": "samples/session1/PICO/e569c0814762e9c6b072b875e89680f7_L2.webp",
      "size": 244598
     },
     {
@@ -2426,7 +2426,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.138968,
-     "path": "samples/PULSE/e569c0814762e9c6b072b875e89680f7_L2.webp",
+     "path": "samples/session1/PULSE/e569c0814762e9c6b072b875e89680f7_L2.webp",
      "size": 234812
     },
     {
@@ -2434,7 +2434,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.166727,
-     "path": "samples/PICO/e569c0814762e9c6b072b875e89680f7_L3.webp",
+     "path": "samples/session1/PICO/e569c0814762e9c6b072b875e89680f7_L3.webp",
      "size": 245814
     },
     {
@@ -2442,7 +2442,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.164612,
-     "path": "samples/PULSE/e569c0814762e9c6b072b875e89680f7_L3.webp",
+     "path": "samples/session1/PULSE/e569c0814762e9c6b072b875e89680f7_L3.webp",
      "size": 235664
     },
     {
@@ -2450,7 +2450,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.228013,
-     "path": "samples/PICO/e569c0814762e9c6b072b875e89680f7_L4.webp",
+     "path": "samples/session1/PICO/e569c0814762e9c6b072b875e89680f7_L4.webp",
      "size": 246380
     },
     {
@@ -2458,7 +2458,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.229109,
-     "path": "samples/PULSE/e569c0814762e9c6b072b875e89680f7_L4.webp",
+     "path": "samples/session1/PULSE/e569c0814762e9c6b072b875e89680f7_L4.webp",
      "size": 237542
     },
     {
@@ -2466,7 +2466,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.316063,
-     "path": "samples/PICO/e569c0814762e9c6b072b875e89680f7_L5.webp",
+     "path": "samples/session1/PICO/e569c0814762e9c6b072b875e89680f7_L5.webp",
      "size": 245526
     },
     {
@@ -2474,7 +2474,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.32241,
-     "path": "samples/PULSE/e569c0814762e9c6b072b875e89680f7_L5.webp",
+     "path": "samples/session1/PULSE/e569c0814762e9c6b072b875e89680f7_L5.webp",
      "size": 239072
     },
     {
@@ -2482,7 +2482,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/e569c0814762e9c6b072b875e89680f7.webp",
+     "path": "samples/session1/GT/e569c0814762e9c6b072b875e89680f7.webp",
      "size": 249502,
      "is_reference": true
     }
@@ -2494,7 +2494,7 @@
    "session": 1,
    "width": 2048,
    "height": 1366,
-   "reference": "samples/GT/80518befd628a47b67fcd9dc9afc50f0.webp",
+   "reference": "samples/session1/GT/80518befd628a47b67fcd9dc9afc50f0.webp",
    "levels": [
     {
      "level": "L1",
@@ -2548,7 +2548,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.139976,
-     "path": "samples/PICO/80518befd628a47b67fcd9dc9afc50f0_L1.webp",
+     "path": "samples/session1/PICO/80518befd628a47b67fcd9dc9afc50f0_L1.webp",
      "size": 528354
     },
     {
@@ -2556,7 +2556,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.132329,
-     "path": "samples/PULSE/80518befd628a47b67fcd9dc9afc50f0_L1.webp",
+     "path": "samples/session1/PULSE/80518befd628a47b67fcd9dc9afc50f0_L1.webp",
      "size": 514102
     },
     {
@@ -2564,7 +2564,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.181715,
-     "path": "samples/PICO/80518befd628a47b67fcd9dc9afc50f0_L2.webp",
+     "path": "samples/session1/PICO/80518befd628a47b67fcd9dc9afc50f0_L2.webp",
      "size": 534308
     },
     {
@@ -2572,7 +2572,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.18305,
-     "path": "samples/PULSE/80518befd628a47b67fcd9dc9afc50f0_L2.webp",
+     "path": "samples/session1/PULSE/80518befd628a47b67fcd9dc9afc50f0_L2.webp",
      "size": 523648
     },
     {
@@ -2580,7 +2580,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.241012,
-     "path": "samples/PICO/80518befd628a47b67fcd9dc9afc50f0_L3.webp",
+     "path": "samples/session1/PICO/80518befd628a47b67fcd9dc9afc50f0_L3.webp",
      "size": 536354
     },
     {
@@ -2588,7 +2588,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.259445,
-     "path": "samples/PULSE/80518befd628a47b67fcd9dc9afc50f0_L3.webp",
+     "path": "samples/session1/PULSE/80518befd628a47b67fcd9dc9afc50f0_L3.webp",
      "size": 525530
     },
     {
@@ -2596,7 +2596,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.33363,
-     "path": "samples/PICO/80518befd628a47b67fcd9dc9afc50f0_L4.webp",
+     "path": "samples/session1/PICO/80518befd628a47b67fcd9dc9afc50f0_L4.webp",
      "size": 538152
     },
     {
@@ -2604,7 +2604,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.307807,
-     "path": "samples/PULSE/80518befd628a47b67fcd9dc9afc50f0_L4.webp",
+     "path": "samples/session1/PULSE/80518befd628a47b67fcd9dc9afc50f0_L4.webp",
      "size": 526458
     },
     {
@@ -2612,7 +2612,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.484515,
-     "path": "samples/PICO/80518befd628a47b67fcd9dc9afc50f0_L5.webp",
+     "path": "samples/session1/PICO/80518befd628a47b67fcd9dc9afc50f0_L5.webp",
      "size": 538520
     },
     {
@@ -2620,7 +2620,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.44746,
-     "path": "samples/PULSE/80518befd628a47b67fcd9dc9afc50f0_L5.webp",
+     "path": "samples/session1/PULSE/80518befd628a47b67fcd9dc9afc50f0_L5.webp",
      "size": 531348
     },
     {
@@ -2628,7 +2628,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/80518befd628a47b67fcd9dc9afc50f0.webp",
+     "path": "samples/session1/GT/80518befd628a47b67fcd9dc9afc50f0.webp",
      "size": 543202,
      "is_reference": true
     }
@@ -2640,7 +2640,7 @@
    "session": 2,
    "width": 1845,
    "height": 1383,
-   "reference": "samples/GT/2549da5a85cad05e36b910c942bf373b.webp",
+   "reference": "samples/session2/GT/2549da5a85cad05e36b910c942bf373b.webp",
    "levels": [
     {
      "level": "L1",
@@ -2694,7 +2694,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.185422,
-     "path": "samples/PICO/2549da5a85cad05e36b910c942bf373b_L1.webp",
+     "path": "samples/session2/PICO/2549da5a85cad05e36b910c942bf373b_L1.webp",
      "size": 833006
     },
     {
@@ -2702,7 +2702,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.182631,
-     "path": "samples/PULSE/2549da5a85cad05e36b910c942bf373b_L1.webp",
+     "path": "samples/session2/PULSE/2549da5a85cad05e36b910c942bf373b_L1.webp",
      "size": 738728
     },
     {
@@ -2710,7 +2710,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.261282,
-     "path": "samples/PICO/2549da5a85cad05e36b910c942bf373b_L2.webp",
+     "path": "samples/session2/PICO/2549da5a85cad05e36b910c942bf373b_L2.webp",
      "size": 839540
     },
     {
@@ -2718,7 +2718,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.259445,
-     "path": "samples/PULSE/2549da5a85cad05e36b910c942bf373b_L2.webp",
+     "path": "samples/session2/PULSE/2549da5a85cad05e36b910c942bf373b_L2.webp",
      "size": 784146
     },
     {
@@ -2726,7 +2726,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.371943,
-     "path": "samples/PICO/2549da5a85cad05e36b910c942bf373b_L3.webp",
+     "path": "samples/session2/PICO/2549da5a85cad05e36b910c942bf373b_L3.webp",
      "size": 843448
     },
     {
@@ -2734,7 +2734,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.381164,
-     "path": "samples/PULSE/2549da5a85cad05e36b910c942bf373b_L3.webp",
+     "path": "samples/session2/PULSE/2549da5a85cad05e36b910c942bf373b_L3.webp",
      "size": 798772
     },
     {
@@ -2742,7 +2742,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.529972,
-     "path": "samples/PICO/2549da5a85cad05e36b910c942bf373b_L4.webp",
+     "path": "samples/session2/PICO/2549da5a85cad05e36b910c942bf373b_L4.webp",
      "size": 847318
     },
     {
@@ -2750,7 +2750,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.464276,
-     "path": "samples/PULSE/2549da5a85cad05e36b910c942bf373b_L4.webp",
+     "path": "samples/session2/PULSE/2549da5a85cad05e36b910c942bf373b_L4.webp",
      "size": 802608
     },
     {
@@ -2758,7 +2758,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.759322,
-     "path": "samples/PICO/2549da5a85cad05e36b910c942bf373b_L5.webp",
+     "path": "samples/session2/PICO/2549da5a85cad05e36b910c942bf373b_L5.webp",
      "size": 845200
     },
     {
@@ -2766,7 +2766,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.71545,
-     "path": "samples/PULSE/2549da5a85cad05e36b910c942bf373b_L5.webp",
+     "path": "samples/session2/PULSE/2549da5a85cad05e36b910c942bf373b_L5.webp",
      "size": 819176
     },
     {
@@ -2774,7 +2774,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/2549da5a85cad05e36b910c942bf373b.webp",
+     "path": "samples/session2/GT/2549da5a85cad05e36b910c942bf373b.webp",
      "size": 867378,
      "is_reference": true
     }
@@ -2786,7 +2786,7 @@
    "session": 2,
    "width": 1805,
    "height": 1805,
-   "reference": "samples/GT/df90d2ed9e78b5c9752ea4418fa09e86.webp",
+   "reference": "samples/session2/GT/df90d2ed9e78b5c9752ea4418fa09e86.webp",
    "levels": [
     {
      "level": "L1",
@@ -2840,7 +2840,7 @@
      "codec": "PICO",
      "rate": "L1",
      "bpp": 0.114074,
-     "path": "samples/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L1.webp",
+     "path": "samples/session2/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L1.webp",
      "size": 544916
     },
     {
@@ -2848,7 +2848,7 @@
      "codec": "PULSE",
      "rate": "L1",
      "bpp": 0.120785,
-     "path": "samples/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L1.webp",
+     "path": "samples/session2/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L1.webp",
      "size": 536198
     },
     {
@@ -2856,7 +2856,7 @@
      "codec": "PICO",
      "rate": "L2",
      "bpp": 0.168212,
-     "path": "samples/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L2.webp",
+     "path": "samples/session2/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L2.webp",
      "size": 548678
     },
     {
@@ -2864,7 +2864,7 @@
      "codec": "PULSE",
      "rate": "L2",
      "bpp": 0.171451,
-     "path": "samples/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L2.webp",
+     "path": "samples/session2/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L2.webp",
      "size": 486820
     },
     {
@@ -2872,7 +2872,7 @@
      "codec": "PICO",
      "rate": "L3",
      "bpp": 0.221103,
-     "path": "samples/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L3.webp",
+     "path": "samples/session2/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L3.webp",
      "size": 551316
     },
     {
@@ -2880,7 +2880,7 @@
      "codec": "PULSE",
      "rate": "L3",
      "bpp": 0.206724,
-     "path": "samples/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L3.webp",
+     "path": "samples/session2/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L3.webp",
      "size": 544196
     },
     {
@@ -2888,7 +2888,7 @@
      "codec": "PICO",
      "rate": "L4",
      "bpp": 0.298264,
-     "path": "samples/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L4.webp",
+     "path": "samples/session2/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L4.webp",
      "size": 553376
     },
     {
@@ -2896,7 +2896,7 @@
      "codec": "PULSE",
      "rate": "L4",
      "bpp": 0.297992,
-     "path": "samples/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L4.webp",
+     "path": "samples/session2/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L4.webp",
      "size": 547260
     },
     {
@@ -2904,7 +2904,7 @@
      "codec": "PICO",
      "rate": "L5",
      "bpp": 0.413534,
-     "path": "samples/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L5.webp",
+     "path": "samples/session2/PICO/df90d2ed9e78b5c9752ea4418fa09e86_L5.webp",
      "size": 556820
     },
     {
@@ -2912,7 +2912,7 @@
      "codec": "PULSE",
      "rate": "L5",
      "bpp": 0.433185,
-     "path": "samples/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L5.webp",
+     "path": "samples/session2/PULSE/df90d2ed9e78b5c9752ea4418fa09e86_L5.webp",
      "size": 552704
     },
     {
@@ -2920,7 +2920,7 @@
      "codec": "REF",
      "rate": "reference",
      "bpp": null,
-     "path": "samples/GT/df90d2ed9e78b5c9752ea4418fa09e86.webp",
+     "path": "samples/session2/GT/df90d2ed9e78b5c9752ea4418fa09e86.webp",
      "size": 573360,
      "is_reference": true
     }
