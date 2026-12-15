@@ -19,7 +19,8 @@
   var PRACTICE_N = SET === "demo" ? 0 : 3;
   var BREAK_EVERY = 40;
   var MIN_VIEW_MS = 500;
-  var BACKUP_KEY = "iqs_backup_v1_" + MODE + "_" + SET;
+  var SESSION_ID = (MODE === "acr" && SET === "full") ? (params.get("session") === "2" ? 2 : 1) : null;
+  var BACKUP_KEY = "iqs_backup_v1_" + MODE + "_" + SET + (SESSION_ID ? "_s" + SESSION_ID : "");
   var seedParam = params.get("seed");
   var URL_SEED = seedParam !== null && seedParam !== "" && isFinite(Number(seedParam)) ? Number(seedParam) : null;
 
@@ -30,10 +31,11 @@
     "",
     "· 键盘 1–5 评分，也可以点下方按钮",
     "· Backspace 返回上一张（可改分）",
+    "· 主图按窗口自动缩放；右侧有 1:1 原尺寸检查窗：鼠标移到图上任意位置，可查看该区域原像素",
     "· 正式开始前会先展示两张基准图（原图 / 压缩最严重）",
     "· 每 40 张会提示休息",
     "",
-    "请按正常观看距离、屏幕亮度评价；不要放大，也不要凑近屏幕。",
+    "请按正常观看距离、屏幕亮度评价；检查窗可用可不用。",
   ];
   var PAIR_INSTRUCTIONS = [
     "本实验每次并排展示两张图，请判断哪一张的「整体画质更好」。",
@@ -42,9 +44,10 @@
     "",
     "· 键盘 1 / 2 / 3 选择，也可以点下方按钮",
     "· Backspace 返回上一张（可改选）",
+    "· 主图按窗口自动缩放；下方有 1:1 原尺寸检查窗：鼠标移到任一张图上，两侧同步显示同一区域",
     "· 每 40 次会提示休息",
     "",
-    "请按正常观看距离、屏幕亮度评价；不要放大，也不要凑近屏幕。",
+    "请按正常观看距离、屏幕亮度评价；检查窗可用可不用。",
   ];
   var ACR_CAPTIONS = ["1 很差", "2 较差", "3 一般", "4 较好", "5 很好"];
   var PAIR_SPECS = [
@@ -73,6 +76,7 @@
     doneLog: null,
     doneLogName: null,
     preload: { done: false, total: 0, failed: [] },
+    inspect: { nx: 0.5, ny: 0.5, used: false },
   };
 
   var formView = $("form-view");
@@ -217,8 +221,10 @@
   function preloadPaths() {
     var seen = {};
     var paths = [];
-    state.manifest.stimuli().forEach(function (s) {
-      if (!seen[s.path]) { seen[s.path] = true; paths.push(s.path); }
+    function add(p) { if (p && !seen[p]) { seen[p] = true; paths.push(p); } }
+    state.trials.forEach(function (t) {
+      if (MODE === "acr") add(t.stimulus.path);
+      else { add(t.a.path); add(t.b.path); }
     });
     return paths;
   }
@@ -298,11 +304,95 @@
     });
   }
 
+  // ------------------------------------------------------- 1:1 inspection
+  var ACR_CROP = 360;
+  var PAIR_CROP = 240;
+
+  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+
+  function normFromEvent(img, e) {
+    var r = img.getBoundingClientRect();
+    if (!r.width || !r.height) return { nx: 0.5, ny: 0.5 };
+    return { nx: clamp01((e.clientX - r.left) / r.width), ny: clamp01((e.clientY - r.top) / r.height) };
+  }
+
+  function cropWindow(img, nx, ny, crop) {
+    var W = img.naturalWidth, H = img.naturalHeight;
+    var cw = Math.min(crop, W), ch = Math.min(crop, H);
+    var sx = Math.round(nx * W - cw / 2);
+    var sy = Math.round(ny * H - ch / 2);
+    sx = Math.max(0, Math.min(W - cw, sx));
+    sy = Math.max(0, Math.min(H - ch, sy));
+    return { sx: sx, sy: sy, cw: cw, ch: ch, W: W, H: H };
+  }
+
+  function drawInspect(img, canvas, nx, ny, crop) {
+    if (!img || !img.naturalWidth || !canvas) return;
+    var w = cropWindow(img, nx, ny, crop);
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(w.cw * dpr);
+    canvas.height = Math.round(w.ch * dpr);
+    canvas.style.width = w.cw + "px";
+    canvas.style.height = w.ch + "px";
+    var ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, w.sx, w.sy, w.cw, w.ch, 0, 0, canvas.width, canvas.height);
+  }
+
+  function drawMarker(marker, img, nx, ny, crop) {
+    if (!marker || !img || !img.naturalWidth) return;
+    var w = cropWindow(img, nx, ny, crop);
+    var pane = img.parentElement.getBoundingClientRect();
+    var r = img.getBoundingClientRect();
+    marker.style.left = (r.left - pane.left + (w.sx / w.W) * r.width) + "px";
+    marker.style.top = (r.top - pane.top + (w.sy / w.H) * r.height) + "px";
+    marker.style.width = ((w.cw / w.W) * r.width) + "px";
+    marker.style.height = ((w.ch / w.H) * r.height) + "px";
+    marker.classList.remove("hidden");
+  }
+
+  function updateInspect() {
+    if (MODE === "acr") {
+      var img = $("acr-image");
+      if (!img || !img.naturalWidth) return;
+      drawInspect(img, $("acr-inspect"), state.inspect.nx, state.inspect.ny, ACR_CROP);
+      drawMarker($("acr-marker"), img, state.inspect.nx, state.inspect.ny, ACR_CROP);
+    } else {
+      var li = $("left-image"), ri = $("right-image");
+      if (li && li.naturalWidth) {
+        drawInspect(li, $("left-inspect"), state.inspect.nx, state.inspect.ny, PAIR_CROP);
+        drawMarker($("left-marker"), li, state.inspect.nx, state.inspect.ny, PAIR_CROP);
+      }
+      if (ri && ri.naturalWidth) {
+        drawInspect(ri, $("right-inspect"), state.inspect.nx, state.inspect.ny, PAIR_CROP);
+        drawMarker($("right-marker"), ri, state.inspect.nx, state.inspect.ny, PAIR_CROP);
+      }
+    }
+  }
+
+  function onInspectMove(img, e) {
+    if (state.phase !== "trial") return;
+    var p = normFromEvent(img, e);
+    state.inspect.nx = p.nx;
+    state.inspect.ny = p.ny;
+    state.inspect.used = true;
+    updateInspect();
+  }
+
+  function resetInspect() {
+    state.inspect = { nx: 0.5, ny: 0.5, used: false };
+    ["acr-marker", "left-marker", "right-marker"].forEach(function (id) {
+      var m = $(id);
+      if (m) m.classList.add("hidden");
+    });
+  }
+
   function showTrial() {
     if (state.index >= state.trials.length) { finishSession(); return; }
     var t = state.trials[state.index];
     state.phase = "loading";
     state.busy = false;
+    resetInspect();
     $("status").textContent = "";
     $("progress").textContent = (state.index + 1) + " / " + state.trials.length;
 
@@ -372,6 +462,7 @@
       state.t0 = performance.now();
       state.busy = false;
       state.phase = "trial";
+      updateInspect();
     });
   }
 
@@ -389,6 +480,7 @@
       stimulus: t.stimulus.id,
       rating: value,
       rt_ms: Math.round(elapsed),
+      inspect_used: state.inspect.used,
     });
     state.busy = true;
     highlight(acrChips[value - 1]);
@@ -409,6 +501,7 @@
       choice: choice,
       winner: C.pairWinner(t, choice),
       rt_ms: Math.round(elapsed),
+      inspect_used: state.inspect.used,
     });
     state.busy = true;
     highlight(pairChips[choice]);
@@ -452,6 +545,16 @@
       return !s.isReference && !s.isAnchor;
     });
     if (!candidates.length) return Promise.resolve(items);
+    var withBpp = candidates.filter(function (s) { return s.bpp !== null && isFinite(s.bpp); });
+    if (withBpp.length) {
+      withBpp.sort(function (a, b) { return a.bpp - b.bpp; });
+      items.push({
+        path: withBpp[0].path,
+        title: "先看两张基准图（2/2）：压缩最明显",
+        lines: ["这是本场码率最低的一张，代表「很差 1 分」的一端。", "", "正式开始时图片会随机出现，不会标注哪张是原图。"],
+      });
+      return Promise.resolve(items);
+    }
     var sizes = candidates.map(function (s) {
       if (s.size !== null && isFinite(s.size) && s.size > 0) {
         return Promise.resolve({ s: s, size: s.size });
@@ -548,14 +651,17 @@
     formView.classList.add("hidden");
     studyView.classList.remove("hidden");
     doneView.classList.add("hidden");
-    $("study-title").textContent = MODE === "acr" ? "图像质量评分" : "图像画质对比";
+    $("study-title").textContent =
+      (MODE === "acr" ? "图像质量评分" : "图像画质对比") + (SESSION_ID ? " · 第 " + SESSION_ID + " 场" : "");
     $("hint").textContent =
       MODE === "acr"
-        ? "键盘 1–5 打分，或点击下方按钮 · Backspace 返回上一题 · F 切换全屏"
-        : "键盘 1 左图 / 2 差不多 / 3 右图，或点击下方按钮 · Backspace 返回上一题 · F 切换全屏";
+        ? "键盘 1–5 打分 · Backspace 返回 · 鼠标移到图上查看 1:1 检查窗 · F 全屏"
+        : "键盘 1 左图 / 2 差不多 / 3 右图 · Backspace 返回 · 鼠标移到图上同步查看 1:1 检查窗 · F 全屏";
 
     log("session_start", {
       protocol: MODE,
+      set: SET,
+      session: SESSION_ID,
       subject: subject,
       meta: meta,
       manifest: MANIFEST_URL,
@@ -671,6 +777,12 @@
   $("overlay-btn").addEventListener("click", function () {
     if (state.overlayAction) closeOverlay();
   });
+  ["acr-image", "left-image", "right-image"].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("pointermove", function (e) { onInspectMove(el, e); });
+  });
+  window.addEventListener("resize", function () { if (state.phase === "trial") updateInspect(); });
   $("btn-start").addEventListener("click", submitForm);
   $("btn-cancel-form").addEventListener("click", function () {
     if (window.history.length > 1) window.history.back();
@@ -695,19 +807,34 @@
   // ------------------------------------------------------------------- init
   async function init() {
     buildChips();
-    $("form-title").textContent = MODE === "acr" ? "图像质量评分（ACR）" : "图像画质对比（Pairwise）";
-    $("form-lead").textContent =
-      (SET === "demo" ? "演示模式：" : "正式实验：") +
-      (MODE === "acr"
-        ? "逐张展示图片，按 1–5 打分（整体质量）。时长约 " + (SET === "demo" ? "2" : "15–18") + " 分钟。"
-        : "两张图并排，选择整体画质更好的一张（可判平局）。时长约 " + (SET === "demo" ? "2" : "8–10") + " 分钟。") +
-      " 请用电脑浏览器并保持全屏。";
+    $("form-title").textContent = MODE === "acr"
+      ? "图像质量评分（ACR）" + (SESSION_ID ? " · 第 " + SESSION_ID + " 场 / 共 2 场" : "")
+      : "图像画质对比（Pairwise）";
+    var lead;
+    if (SET === "demo") {
+      lead = "演示模式：" + (MODE === "acr"
+        ? "逐张展示图片，按 1–5 打分（整体质量）。"
+        : "两张图并排，选择整体画质更好的一张（可判平局）。") +
+        "共 6 " + (MODE === "acr" ? "题" : "组") + "，约 2 分钟。";
+    } else if (MODE === "acr") {
+      lead = "正式实验（第 " + SESSION_ID + " 场 / 共 2 场）：逐张展示图片，按 1–5 打分（整体质量）。本场 124 题，约 20–25 分钟。";
+    } else {
+      lead = "正式实验：两张图并排，选择整体画质更好的一张（可判平局）。共 113 组，约 15–18 分钟。";
+    }
+    $("form-lead").textContent = lead + " 请用电脑浏览器并保持全屏。";
 
     try {
       state.manifest = await C.loadManifest(MANIFEST_URL);
     } catch (err) {
       $("form-hint").textContent = "加载刺激清单失败：" + (err && err.message ? err.message : err);
       return;
+    }
+    if (SESSION_ID) {
+      state.manifest.contents = state.manifest.contents.filter(function (c) { return c.session === SESSION_ID; });
+      if (!state.manifest.contents.length) {
+        $("form-hint").textContent = "该场次没有内容，请检查链接。";
+        return;
+      }
     }
     state.seed = URL_SEED !== null ? URL_SEED : C.pickSeed();
     console.log("[IQS] seed =", state.seed, "（复现时在 URL 加 ?seed=" + state.seed + "）");

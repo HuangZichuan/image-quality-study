@@ -59,6 +59,7 @@
       }));
       return {
         id: contentId,
+        session: entry.session === undefined || entry.session === null ? null : Number(entry.session),
         reference: entry.reference ? base + String(entry.reference) : null,
         stimuli: stimuli,
       };

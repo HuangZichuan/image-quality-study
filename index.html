@@ -10,24 +10,31 @@
   <div class="wrap">
     <h1>图像质量主观测试</h1>
     <p class="sub">
-      本页面用于比较图像 codec 的感知质量，包含两套互相独立的实验协议：
+      本页面用于比较两个图像重建方法（<b>PICO</b> 与 <b>PULSE</b>）在 CLIC2020 20 张测试图上的感知质量，包含两套互相独立的实验协议：
       <b>ACR</b>（逐张打 1–5 分，用于算 MOS）与 <b>Pairwise</b>（两张并排二选一，用于算胜率 / Elo）。
-      每位被试只需选择其中一套完成即可。建议使用电脑浏览器（Chrome / Edge / Safari），全屏、安静环境、正常观看距离。
+      每位被试只参加其中一种协议的其中一场，具体链接由实验负责人分配。建议使用电脑浏览器（Chrome / Edge / Safari），全屏、安静环境、正常观看距离。
     </p>
 
     <div class="cards">
-      <a class="card-link" href="study.html?mode=acr&amp;set=full">
-        <h2>ACR 正式版 <span class="badge">正式</span></h2>
+      <a class="card-link" href="study.html?mode=acr&amp;set=full&amp;session=1">
+        <h2>ACR 正式版 · 第 1 场 <span class="badge">正式</span></h2>
         <p class="meta">
-          共 82 题：2 张基准图 + 3 道练习 + 72 张正式图片 + 7 道隐藏重复。<br>
-          每张图按 1–5 打分，约 15–18 分钟。
+          共 124 题：2 张基准图 + 3 道练习 + 110 张正式图片 + 11 道隐藏重复。<br>
+          每张图按 1–5 打分，约 20–25 分钟。
+        </p>
+      </a>
+      <a class="card-link" href="study.html?mode=acr&amp;set=full&amp;session=2">
+        <h2>ACR 正式版 · 第 2 场 <span class="badge">正式</span></h2>
+        <p class="meta">
+          共 124 题：2 张基准图 + 3 道练习 + 110 张正式图片 + 11 道隐藏重复。<br>
+          每张图按 1–5 打分，约 20–25 分钟。
         </p>
       </a>
       <a class="card-link" href="study.html?mode=pairwise&amp;set=full">
         <h2>Pairwise 正式版 <span class="badge">正式</span></h2>
         <p class="meta">
-          共 29 组：3 组练习 + 24 组正式比较 + 2 组隐藏重复。<br>
-          每组选左图 / 差不多 / 右图，约 8–10 分钟。
+          共 113 组：3 组练习 + 100 组正式比较 + 10 组隐藏重复。<br>
+          每组选左图 / 差不多 / 右图，约 15–18 分钟。
         </p>
       </a>
       <a class="card-link" href="study.html?mode=acr&amp;set=demo">
@@ -49,8 +56,9 @@
     <div class="section">
       <h3>测试前请确认</h3>
       <ul>
-        <li>使用电脑浏览器，建议按 F11 或页面按钮进入全屏；不要缩放网页（保持 100%）。</li>
-        <li>按正常观看距离、正常屏幕亮度评价，不要凑近屏幕或放大图片。</li>
+        <li>使用电脑浏览器，建议按 F11 或页面按钮进入全屏；不要缩放网页（保持 100%），屏幕分辨率建议 1920×1080 及以上。</li>
+        <li>按正常观看距离、正常屏幕亮度评价。</li>
+        <li>主图按窗口自动缩放；页面会同时显示一个「1:1 原尺寸检查」窗口——鼠标移到图上任意位置即可查看该区域的原始像素（Pairwise 左右同步）。检查窗可用可不用。</li>
         <li>只需填写一个被试编号（代号即可，如 P01），不要填写真实姓名；年龄组、性别、色觉为选填。</li>
         <li>测试结束后页面会自动下载一个 <span class="mono">result_*.csv</span> 文件，请把它发回给实验负责人。</li>
         <li>中途刷新或关闭页面后，用同一浏览器重开本页可恢复进度（换浏览器或清缓存会丢失）。</li>
@@ -60,6 +68,7 @@
     <div class="section">
       <h3>文件与实现</h3>
       <ul>
+        <li>测试集：CLIC2020 20 个 content（10 mobile + 10 professional），PICO vs PULSE，5 个对齐 bpp 水平 L1–L5 + 原图 REF，共 220 张 WebP（近无损 q95）。</li>
         <li>刺激清单：<span class="mono">manifest.json</span>（正式）、<span class="mono">demo_manifest.json</span> / <span class="mono">demo_pairs_manifest.json</span>（演示）。</li>
         <li>导出 CSV 与本地 tkinter 版列结构完全一致，可直接用 <span class="mono">tools/merge_results.py</span> 合并分析。</li>
         <li>随机种子每次会话重新生成（显示在浏览器控制台），可用 <span class="mono">?seed=N</span> 复现顺序。</li>

@@ -76,10 +76,38 @@
       </header>
       <div id="prompt"></div>
       <div id="stage">
-        <div id="acr-stage"><img id="acr-image" alt=""></div>
+        <div id="acr-stage">
+          <div class="view-pane" id="acr-view">
+            <img id="acr-image" alt="" draggable="false">
+            <div id="acr-marker" class="inspect-marker hidden"></div>
+          </div>
+          <div class="inspect-pane" id="acr-inspect-pane">
+            <div class="inspect-title">1:1 原尺寸检查</div>
+            <canvas id="acr-inspect" class="inspect-canvas" style="width:360px;height:360px"></canvas>
+            <div class="inspect-note">鼠标移到左侧图上任意位置</div>
+          </div>
+        </div>
         <div id="pair-stage" class="hidden">
-          <div class="pair-col"><img id="left-image" alt=""></div>
-          <div class="pair-col"><img id="right-image" alt=""></div>
+          <div class="pair-col">
+            <div class="view-pane" id="left-view">
+              <img id="left-image" alt="" draggable="false">
+              <div id="left-marker" class="inspect-marker hidden"></div>
+            </div>
+            <div class="inspect-pane">
+              <div class="inspect-title">左图 · 1:1 原尺寸</div>
+              <canvas id="left-inspect" class="inspect-canvas" style="width:240px;height:240px"></canvas>
+            </div>
+          </div>
+          <div class="pair-col">
+            <div class="view-pane" id="right-view">
+              <img id="right-image" alt="" draggable="false">
+              <div id="right-marker" class="inspect-marker hidden"></div>
+            </div>
+            <div class="inspect-pane">
+              <div class="inspect-title">右图 · 1:1 原尺寸</div>
+              <canvas id="right-inspect" class="inspect-canvas" style="width:240px;height:240px"></canvas>
+            </div>
+          </div>
         </div>
       </div>
       <div id="controls-acr" class="controls"></div>

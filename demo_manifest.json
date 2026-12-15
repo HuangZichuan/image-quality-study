@@ -1,64 +1,173 @@
 {
-  "name": "demo-6",
-  "protocol": "any",
-  "seed": 0,
-  "notes": "demo only: first 2 contents x (REF, CADC, H265) = 6 stimuli; regenerate with make_demo_manifest.py --mode acr",
-  "contents": [
+ "name": "CLIC2020-20 demo (ACR, 6 stimuli)",
+ "protocol": "acr",
+ "seed": 0,
+ "notes": "Demo: 2 contents x (PICO L1, PULSE L1, REF) = 6 stimuli; no practice, no repeats.",
+ "created": "2026-12-15",
+ "contents": [
+  {
+   "id": "6b1a11db98c6eb1dbd2192201dade5e4",
+   "split": "mobile",
+   "session": 1,
+   "width": 1080,
+   "height": 1920,
+   "reference": "samples/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
+   "levels": [
     {
-      "id": "kodim01",
-      "reference": "samples/GT/kodim01.png",
-      "stimuli": [
-        {
-          "id": "kodim01__CADC__single",
-          "codec": "CADC",
-          "rate": "single",
-          "path": "samples/CADC/kodim01.png",
-          "size": 701338
-        },
-        {
-          "id": "kodim01__H265__single",
-          "codec": "H265",
-          "rate": "single",
-          "path": "samples/H265/kodim01_qp47.png",
-          "size": 230454
-        },
-        {
-          "id": "kodim01__REF__reference",
-          "codec": "REF",
-          "rate": "reference",
-          "path": "samples/GT/kodim01.png",
-          "is_reference": true,
-          "size": 736501
-        }
-      ]
+     "level": "L1",
+     "target_bpp": 0.138098,
+     "pico_bpp": 0.129896,
+     "pulse_bpp": 0.138098,
+     "pulse_qp": 0,
+     "pico_err": 0.059,
+     "pulse_err": 0.0
     },
     {
-      "id": "kodim02",
-      "reference": "samples/GT/kodim02.png",
-      "stimuli": [
-        {
-          "id": "kodim02__CADC__single",
-          "codec": "CADC",
-          "rate": "single",
-          "path": "samples/CADC/kodim02.png",
-          "size": 579877
-        },
-        {
-          "id": "kodim02__H265__single",
-          "codec": "H265",
-          "rate": "single",
-          "path": "samples/H265/kodim02_qp47.png",
-          "size": 138723
-        },
-        {
-          "id": "kodim02__REF__reference",
-          "codec": "REF",
-          "rate": "reference",
-          "path": "samples/GT/kodim02.png",
-          "is_reference": true,
-          "size": 617995
-        }
-      ]
+     "level": "L2",
+     "target_bpp": 0.188352,
+     "pico_bpp": 0.197164,
+     "pulse_bpp": 0.193769,
+     "pulse_qp": 2,
+     "pico_err": 0.047,
+     "pulse_err": 0.029
+    },
+    {
+     "level": "L3",
+     "target_bpp": 0.256894,
+     "pico_bpp": 0.265606,
+     "pulse_bpp": 0.27642,
+     "pulse_qp": 4,
+     "pico_err": 0.034,
+     "pulse_err": 0.076
+    },
+    {
+     "level": "L4",
+     "target_bpp": 0.350378,
+     "pico_bpp": 0.36559,
+     "pulse_bpp": 0.327959,
+     "pulse_qp": 5,
+     "pico_err": 0.043,
+     "pulse_err": 0.064
+    },
+    {
+     "level": "L5",
+     "target_bpp": 0.477882,
+     "pico_bpp": 0.50914,
+     "pulse_bpp": 0.477882,
+     "pulse_qp": 7,
+     "pico_err": 0.065,
+     "pulse_err": 0.0
     }
-  ]
+   ],
+   "stimuli": [
+    {
+     "id": "6b1a11db98c6eb1dbd2192201dade5e4__PICO__L1",
+     "codec": "PICO",
+     "rate": "L1",
+     "bpp": 0.129896,
+     "path": "samples/PICO/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
+     "size": 361122
+    },
+    {
+     "id": "6b1a11db98c6eb1dbd2192201dade5e4__PULSE__L1",
+     "codec": "PULSE",
+     "rate": "L1",
+     "bpp": 0.138098,
+     "path": "samples/PULSE/6b1a11db98c6eb1dbd2192201dade5e4_L1.webp",
+     "size": 377676
+    },
+    {
+     "id": "6b1a11db98c6eb1dbd2192201dade5e4__REF__reference",
+     "codec": "REF",
+     "rate": "reference",
+     "bpp": null,
+     "path": "samples/GT/6b1a11db98c6eb1dbd2192201dade5e4.webp",
+     "size": 387542,
+     "is_reference": true
+    }
+   ]
+  },
+  {
+   "id": "84b3901233efc1ee31d52fb30bfd0e9c",
+   "split": "professional",
+   "session": 1,
+   "width": 1368,
+   "height": 2048,
+   "reference": "samples/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
+   "levels": [
+    {
+     "level": "L1",
+     "target_bpp": 0.095366,
+     "pico_bpp": 0.096083,
+     "pulse_bpp": 0.095366,
+     "pulse_qp": 0,
+     "pico_err": 0.008,
+     "pulse_err": 0.0
+    },
+    {
+     "level": "L2",
+     "target_bpp": 0.127398,
+     "pico_bpp": 0.121336,
+     "pulse_bpp": 0.13193,
+     "pulse_qp": 2,
+     "pico_err": 0.048,
+     "pulse_err": 0.036
+    },
+    {
+     "level": "L3",
+     "target_bpp": 0.17019,
+     "pico_bpp": 0.157943,
+     "pulse_bpp": 0.184413,
+     "pulse_qp": 4,
+     "pico_err": 0.072,
+     "pulse_err": 0.084
+    },
+    {
+     "level": "L4",
+     "target_bpp": 0.227355,
+     "pico_bpp": 0.215372,
+     "pulse_bpp": 0.216943,
+     "pulse_qp": 5,
+     "pico_err": 0.053,
+     "pulse_err": 0.046
+    },
+    {
+     "level": "L5",
+     "target_bpp": 0.30372,
+     "pico_bpp": 0.30372,
+     "pulse_bpp": 0.315615,
+     "pulse_qp": 7,
+     "pico_err": 0.0,
+     "pulse_err": 0.039
+    }
+   ],
+   "stimuli": [
+    {
+     "id": "84b3901233efc1ee31d52fb30bfd0e9c__PICO__L1",
+     "codec": "PICO",
+     "rate": "L1",
+     "bpp": 0.096083,
+     "path": "samples/PICO/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
+     "size": 378864
+    },
+    {
+     "id": "84b3901233efc1ee31d52fb30bfd0e9c__PULSE__L1",
+     "codec": "PULSE",
+     "rate": "L1",
+     "bpp": 0.095366,
+     "path": "samples/PULSE/84b3901233efc1ee31d52fb30bfd0e9c_L1.webp",
+     "size": 365486
+    },
+    {
+     "id": "84b3901233efc1ee31d52fb30bfd0e9c__REF__reference",
+     "codec": "REF",
+     "rate": "reference",
+     "bpp": null,
+     "path": "samples/GT/84b3901233efc1ee31d52fb30bfd0e9c.webp",
+     "size": 397452,
+     "is_reference": true
+    }
+   ]
+  }
+ ]
 }
