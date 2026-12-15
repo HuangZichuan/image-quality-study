@@ -26,10 +26,10 @@
   var URL_SEED = seedParam !== null && seedParam !== "" && isFinite(Number(seedParam)) ? Number(seedParam) : null;
 
   var INSPECT_LINE_ACR = USE_LOUPE
-    ? "· 主图按窗口自动缩放；鼠标移到图上任意位置，会弹出跟随鼠标的 1:1 放大窗（480×480 原像素），被查看区域在主图上用方框标出"
+    ? "· 主图按窗口自动缩放；鼠标移到图上任意位置，会弹出跟随鼠标的 1:2 放大窗（取 240×240 原像素，显示为 480×480），被查看区域在主图上用方框标出"
     : "· 主图按窗口自动缩放；右侧有 1:1 原尺寸检查窗：鼠标移到图上任意位置，可查看该区域原始像素";
   var INSPECT_LINE_PAIR = USE_LOUPE
-    ? "· 主图按窗口自动缩放；鼠标移到任一张图上，会弹出跟随鼠标的 1:1 放大窗（左右各 300×300 并排，显示同一区域），被查看区域在主图上用方框标出"
+    ? "· 主图按窗口自动缩放；鼠标移到任一张图上，会弹出跟随鼠标的 1:2 放大窗（取 150×150 原像素，左右各 300×300 并排、同一区域），被查看区域在主图上用方框标出"
     : "· 主图按窗口自动缩放；左右两图下方各有 1:1 原尺寸检查窗：鼠标移到任一图上，可查看该区域原始像素（左右同步）";
 
   var ACR_INSTRUCTIONS = [
@@ -388,12 +388,13 @@
     });
   }
 
-  // ------------------------------------------------------- 1:1 inspection
-  // Follow-cursor loupe: on pointer move over the image, show a floating 1:1
-  // (image px = CSS px) crop around the cursor; the same region is marked on
-  // the main image.
-  var ACR_CROP = 480;
-  var PAIR_CROP = 300;
+  // ------------------------------------------------------- 1:1 / 1:2 inspection
+  // Follow-cursor loupe: on pointer move over the image, show a floating
+  // 1:2 (1 image px = 2 CSS px, i.e. 2x zoom) crop around the cursor; the same
+  // region is marked on the main image.
+  var ACR_CROP = 240;
+  var PAIR_CROP = 150;
+  var LOUPE_SCALE = 2;
   var ACR_PANE_CROP = 360;
   var PAIR_PANE_CROP = 240;
   var LOUPE = $("inspect-loupe");
@@ -417,14 +418,15 @@
     return { sx: sx, sy: sy, cw: cw, ch: ch, W: W, H: H };
   }
 
-  function drawInspect(img, canvas, nx, ny, crop) {
+  function drawInspect(img, canvas, nx, ny, crop, scale) {
     if (!img || !img.naturalWidth || !canvas) return;
+    var s = scale || 1;
     var w = cropWindow(img, nx, ny, crop);
     var dpr = Math.min(window.devicePixelRatio || 1, 3);
-    canvas.width = Math.round(w.cw * dpr);
-    canvas.height = Math.round(w.ch * dpr);
-    canvas.style.width = w.cw + "px";
-    canvas.style.height = w.ch + "px";
+    canvas.width = Math.round(w.cw * dpr * s);
+    canvas.height = Math.round(w.ch * dpr * s);
+    canvas.style.width = (w.cw * s) + "px";
+    canvas.style.height = (w.ch * s) + "px";
     var ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(img, w.sx, w.sy, w.cw, w.ch, 0, 0, canvas.width, canvas.height);
@@ -472,16 +474,16 @@
       if (MODE === "acr") {
         var img = $("acr-image");
         if (!img || !img.naturalWidth) return;
-        drawInspect(img, $("loupe-acr"), state.inspect.nx, state.inspect.ny, ACR_CROP);
+        drawInspect(img, $("loupe-acr"), state.inspect.nx, state.inspect.ny, ACR_CROP, LOUPE_SCALE);
         drawMarker($("acr-marker"), img, state.inspect.nx, state.inspect.ny, ACR_CROP);
       } else {
         var li = $("left-image"), ri = $("right-image");
         if (li && li.naturalWidth) {
-          drawInspect(li, $("loupe-left"), state.inspect.nx, state.inspect.ny, PAIR_CROP);
+          drawInspect(li, $("loupe-left"), state.inspect.nx, state.inspect.ny, PAIR_CROP, LOUPE_SCALE);
           drawMarker($("left-marker"), li, state.inspect.nx, state.inspect.ny, PAIR_CROP);
         }
         if (ri && ri.naturalWidth) {
-          drawInspect(ri, $("loupe-right"), state.inspect.nx, state.inspect.ny, PAIR_CROP);
+          drawInspect(ri, $("loupe-right"), state.inspect.nx, state.inspect.ny, PAIR_CROP, LOUPE_SCALE);
           drawMarker($("right-marker"), ri, state.inspect.nx, state.inspect.ny, PAIR_CROP);
         }
       }
@@ -805,7 +807,7 @@
         ? "键盘 1–5 打分 · Backspace 返回 · "
         : "键盘 1 左图 / 2 差不多 / 3 右图 · Backspace 返回 · ") +
       (USE_LOUPE
-        ? "鼠标移到图上弹出跟随的 1:1 放大窗" + (MODE === "acr" ? "" : "（左右同步）")
+        ? "鼠标移到图上弹出跟随的 1:2 放大窗" + (MODE === "acr" ? "" : "（左右同步）")
         : "鼠标移到图上查看" + (MODE === "acr" ? "右侧" : "下方") + " 1:1 检查窗") +
       " · F 全屏";
 
