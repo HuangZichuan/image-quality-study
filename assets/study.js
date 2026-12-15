@@ -81,6 +81,8 @@
     meta: null,
     calibration: [],
     overlayAction: null,
+    overlayAltAction: null,
+    overlayNoKey: false,
     doneCsv: null,
     doneName: null,
     doneLog: null,
@@ -133,9 +135,12 @@
   var overlayImage = $("overlay-image");
   var overlayHint = $("overlay-hint");
   var overlayBtn = $("overlay-btn");
+  var overlayBtn2 = $("overlay-btn2");
 
   function showOverlay(opts) {
     state.overlayAction = opts.action || null;
+    state.overlayAltAction = opts.altAction || null;
+    state.overlayNoKey = !!opts.noKey;
     overlayTitle.textContent = opts.title || "";
     overlayLines.innerHTML = "";
     (opts.lines || []).forEach(function (line) {
@@ -153,6 +158,8 @@
     }
     overlayBtn.textContent = opts.button || "继续";
     overlayBtn.classList.toggle("hidden", !opts.action);
+    overlayBtn2.textContent = opts.altButton || "返回上一题";
+    overlayBtn2.classList.toggle("hidden", !opts.altAction);
     overlayHint.textContent = opts.hint || "按空格继续";
     overlay.classList.remove("hidden");
     state.phase = "overlay";
@@ -163,6 +170,18 @@
     overlayImage.classList.add("hidden");
     var action = state.overlayAction;
     state.overlayAction = null;
+    state.overlayAltAction = null;
+    state.overlayNoKey = false;
+    if (action) action();
+  }
+
+  function closeOverlayAlt() {
+    overlay.classList.add("hidden");
+    overlayImage.classList.add("hidden");
+    var action = state.overlayAltAction;
+    state.overlayAction = null;
+    state.overlayAltAction = null;
+    state.overlayNoKey = false;
     if (action) action();
   }
 
@@ -574,7 +593,7 @@
   }
 
   function showTrial() {
-    if (state.index >= state.trials.length) { finishSession(); return; }
+    if (state.index >= state.trials.length) { confirmFinish(); return; }
     var t = state.trials[state.index];
     state.phase = "loading";
     state.busy = false;
@@ -713,7 +732,7 @@
   function advance() {
     state.busy = false;
     state.index += 1;
-    if (state.index >= state.trials.length) { finishSession(); return; }
+    if (state.index >= state.trials.length) { confirmFinish(); return; }
     if (state.index % BREAK_EVERY === 0) {
       showOverlay({
         title: "休息一下",
@@ -725,6 +744,28 @@
       return;
     }
     showTrial();
+  }
+
+  function confirmFinish() {
+    state.phase = "confirm";
+    state.busy = false;
+    showOverlay({
+      title: "确认完成",
+      lines: [
+        "你已完成全部 " + state.trials.length + " 题。",
+        "",
+        "点击「确认提交」后，结果 CSV 会自动下载；如果还想检查最后一题，点「返回上一题」。",
+      ],
+      button: "确认提交",
+      altButton: "返回上一题",
+      noKey: true,
+      hint: "请点击「确认提交」完成；或点「返回上一题」检查最后一题（Esc）",
+      action: finishSession,
+      altAction: function () {
+        state.index = state.trials.length - 1;
+        showTrial();
+      },
+    });
   }
 
   function back() {
@@ -826,6 +867,20 @@
       $("form-hint").textContent = "请先勾选「我了解…」这一项。";
       return;
     }
+    try {
+      var rawBk = localStorage.getItem(BACKUP_KEY);
+      if (rawBk) {
+        var bk = JSON.parse(rawBk);
+        var whoBk = bk && bk.meta && bk.meta.subject ? String(bk.meta.subject) : "";
+        var cntBk = countUniqueAnswers(bk && bk.events);
+        if (cntBk > 0 && whoBk && whoBk !== subject) {
+          $("form-hint").textContent =
+            "本机还有被试「" + whoBk + "」的未完成进度（已完成 " + cntBk + " 题）。" +
+            "请让 TA 点「继续上次」完成，或点「清除旧进度」后再用新编号开始。";
+          return;
+        }
+      }
+    } catch (e) { /* ignore */ }
     if (!state.preload.prefixReady || state.preload.prefixFailed.length) {
       $("form-hint").textContent = "前几题的图片还在预加载，请稍候再开始…";
       return;
@@ -907,9 +962,20 @@
     formView.classList.add("hidden");
     studyView.classList.remove("hidden");
     doneView.classList.add("hidden");
-    if (state.index >= state.trials.length) { finishSession(); return; }
+    if (state.index >= state.trials.length) { confirmFinish(); return; }
     // re-show the current (or next) trial; overlay is hidden already
     showTrial();
+  }
+
+  function countUniqueAnswers(events) {
+    var seen = {}, n = 0;
+    (events || []).forEach(function (rec) {
+      if (rec.event === "response") {
+        var k = Number(rec.trial);
+        if (!seen[k]) { seen[k] = true; n += 1; }
+      }
+    });
+    return n;
   }
 
   function finishSession() {
@@ -947,7 +1013,12 @@
       return;
     }
     if (!overlay.classList.contains("hidden")) {
-      if (e.key === " " || e.key === "Enter") {
+      if (e.key === "Escape" && state.overlayAltAction) {
+        e.preventDefault();
+        closeOverlayAlt();
+        return;
+      }
+      if (!state.overlayNoKey && (e.key === " " || e.key === "Enter")) {
         e.preventDefault();
         if (state.overlayAction) closeOverlay();
       }
@@ -979,6 +1050,9 @@
   $("overlay-btn").addEventListener("click", function () {
     if (state.overlayAction) closeOverlay();
   });
+  $("overlay-btn2").addEventListener("click", function () {
+    if (state.overlayAltAction) closeOverlayAlt();
+  });
   ["acr-image", "ref-image", "left-image", "right-image"].forEach(function (id) {
     var el = $(id);
     if (!el) return;
@@ -1001,10 +1075,36 @@
     try {
       var raw = localStorage.getItem(BACKUP_KEY);
       if (!raw) return;
-      restoreBackup(JSON.parse(raw));
+      var backup = JSON.parse(raw);
+      var who = backup && backup.meta && backup.meta.subject ? String(backup.meta.subject) : "";
+      var typed = $("subject-input").value.trim();
+      if (who && typed !== who) {
+        $("form-hint").textContent =
+          "上次进度属于被试「" + who + "」。请先在编号栏填写相同的编号，再点「继续上次」；" +
+          "如果是另一个人要测，请点「清除旧进度」后再开始。";
+        $("subject-input").focus();
+        return;
+      }
+      $("form-hint").textContent = "";
+      restoreBackup(backup);
     } catch (e) {
       $("form-hint").textContent = "无法恢复上次进度，请重新开始。";
     }
+  });
+  $("btn-clear-restore").addEventListener("click", function () {
+    try {
+      var raw = localStorage.getItem(BACKUP_KEY);
+      var who = "";
+      if (raw) {
+        var backup = JSON.parse(raw);
+        who = backup && backup.meta && backup.meta.subject ? String(backup.meta.subject) : "";
+      }
+      var msg = "确定清除本机未完成的测试进度" + (who ? "（被试 " + who + "）" : "") + "？清除后无法恢复。";
+      if (!window.confirm(msg)) return;
+      localStorage.removeItem(BACKUP_KEY);
+    } catch (e) { /* ignore */ }
+    $("restore-box").classList.add("hidden");
+    $("form-hint").textContent = "";
   });
 
   // ------------------------------------------------------------------- init
@@ -1061,17 +1161,12 @@
       if (raw) {
         var backup = JSON.parse(raw);
         if (backup && backup.events && backup.events.length) {
-          var answered = 0;
-          Object.keys(state.shown).forEach(function () {});
-          var respCount = 0;
-          backup.events.forEach(function (rec) {
-            if (rec.event === "response") respCount += 1;
-            if (rec.event === "trial_shown" && rec.practice === false) answered += 1;
-          });
-          if (respCount > 0) {
+          var answered = countUniqueAnswers(backup.events);
+          if (answered > 0) {
             var who = backup.meta && backup.meta.subject ? backup.meta.subject : "未知";
             $("restore-text").textContent =
-              "发现上次未完成的测试（被试 " + who + "，已作答 " + respCount + " 题）。是否继续？";
+              "发现上次未完成的测试（被试 " + who + "，已完成 " + answered + " 题）。" +
+              "继续请在编号栏填写相同编号后点「继续上次」。";
             $("restore-box").classList.remove("hidden");
           } else {
             localStorage.removeItem(BACKUP_KEY);

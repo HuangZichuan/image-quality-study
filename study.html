@@ -59,6 +59,7 @@
         <div id="restore-box" class="restore hidden">
           <span id="restore-text"></span>
           <button id="btn-restore" type="button">继续上次</button>
+          <button id="btn-clear-restore" type="button">清除旧进度</button>
         </div>
 
         <div class="form-actions">
@@ -150,7 +151,10 @@
       <h2 id="overlay-title"></h2>
       <img id="overlay-image" class="hidden" alt="">
       <div id="overlay-lines"></div>
-      <button id="overlay-btn" class="primary" type="button">继续</button>
+      <div class="form-actions" style="justify-content:center">
+        <button id="overlay-btn2" class="ghost hidden" type="button">返回上一题</button>
+        <button id="overlay-btn" class="primary" type="button">继续</button>
+      </div>
       <p id="overlay-hint" class="small"></p>
     </div>
   </div>
