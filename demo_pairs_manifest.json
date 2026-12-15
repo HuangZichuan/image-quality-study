@@ -1,0 +1,116 @@
+{
+  "name": "demo-pairwise-6",
+  "protocol": "any",
+  "seed": 0,
+  "notes": "demo only: first 6 contents x (CADC, H265) = 6 pairs; regenerate with make_demo_manifest.py --mode pairwise",
+  "contents": [
+    {
+      "id": "kodim01",
+      "reference": "samples/GT/kodim01.png",
+      "stimuli": [
+        {
+          "id": "kodim01__CADC__single",
+          "codec": "CADC",
+          "rate": "single",
+          "path": "samples/CADC/kodim01.png"
+        },
+        {
+          "id": "kodim01__H265__single",
+          "codec": "H265",
+          "rate": "single",
+          "path": "samples/H265/kodim01_qp47.png"
+        }
+      ]
+    },
+    {
+      "id": "kodim02",
+      "reference": "samples/GT/kodim02.png",
+      "stimuli": [
+        {
+          "id": "kodim02__CADC__single",
+          "codec": "CADC",
+          "rate": "single",
+          "path": "samples/CADC/kodim02.png"
+        },
+        {
+          "id": "kodim02__H265__single",
+          "codec": "H265",
+          "rate": "single",
+          "path": "samples/H265/kodim02_qp47.png"
+        }
+      ]
+    },
+    {
+      "id": "kodim03",
+      "reference": "samples/GT/kodim03.png",
+      "stimuli": [
+        {
+          "id": "kodim03__CADC__single",
+          "codec": "CADC",
+          "rate": "single",
+          "path": "samples/CADC/kodim03.png"
+        },
+        {
+          "id": "kodim03__H265__single",
+          "codec": "H265",
+          "rate": "single",
+          "path": "samples/H265/kodim03_qp47.png"
+        }
+      ]
+    },
+    {
+      "id": "kodim04",
+      "reference": "samples/GT/kodim04.png",
+      "stimuli": [
+        {
+          "id": "kodim04__CADC__single",
+          "codec": "CADC",
+          "rate": "single",
+          "path": "samples/CADC/kodim04.png"
+        },
+        {
+          "id": "kodim04__H265__single",
+          "codec": "H265",
+          "rate": "single",
+          "path": "samples/H265/kodim04_qp47.png"
+        }
+      ]
+    },
+    {
+      "id": "kodim05",
+      "reference": "samples/GT/kodim05.png",
+      "stimuli": [
+        {
+          "id": "kodim05__CADC__single",
+          "codec": "CADC",
+          "rate": "single",
+          "path": "samples/CADC/kodim05.png"
+        },
+        {
+          "id": "kodim05__H265__single",
+          "codec": "H265",
+          "rate": "single",
+          "path": "samples/H265/kodim05_qp47.png"
+        }
+      ]
+    },
+    {
+      "id": "kodim06",
+      "reference": "samples/GT/kodim06.png",
+      "stimuli": [
+        {
+          "id": "kodim06__CADC__single",
+          "codec": "CADC",
+          "rate": "single",
+          "path": "samples/CADC/kodim06.png"
+        },
+        {
+          "id": "kodim06__H265__single",
+          "codec": "H265",
+          "rate": "single",
+          "path": "samples/H265/kodim06_qp47.png"
+        }
+      ]
+    }
+  ]
+}

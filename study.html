@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图像质量主观测试</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 1. participant form -->
+    <section id="form-view" class="view">
+      <div class="card">
+        <h1 id="form-title">图像质量主观测试</h1>
+        <p class="lead" id="form-lead"></p>
+
+        <div class="row">
+          <label for="subject-input">被试编号（必填）</label>
+          <input id="subject-input" type="text" autocomplete="off" spellcheck="false" placeholder="代号即可，如 P01">
+        </div>
+        <div class="row">
+          <label for="age-select">年龄组</label>
+          <select id="age-select">
+            <option value="">不填</option>
+            <option>18-24</option>
+            <option>25-34</option>
+            <option>35-44</option>
+            <option>45-54</option>
+            <option>55+</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="gender-select">性别</label>
+          <select id="gender-select">
+            <option value="">不填</option>
+            <option value="female">女</option>
+            <option value="male">男</option>
+            <option value="other">其他</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="color-select">色觉</label>
+          <select id="color-select">
+            <option value="">不填</option>
+            <option value="normal">正常</option>
+            <option value="deficient">色觉异常</option>
+            <option value="unsure">不确定</option>
+          </select>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent-check">
+          <span>我了解：本测试数据匿名保存在本机，可随时中断退出。</span>
+        </label>
+
+        <div id="form-hint" class="hint-error"></div>
+        <div id="restore-box" class="restore hidden">
+          <span id="restore-text"></span>
+          <button id="btn-restore" type="button">继续上次</button>
+        </div>
+
+        <div class="form-actions">
+          <button id="btn-cancel-form" class="ghost" type="button">取消</button>
+          <button id="btn-start" class="primary" type="button">开始实验（全屏）</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. study -->
+    <section id="study-view" class="view hidden">
+      <header>
+        <h1 id="study-title">图像质量评分</h1>
+        <span id="progress"></span>
+      </header>
+      <div id="prompt"></div>
+      <div id="stage">
+        <div id="acr-stage"><img id="acr-image" alt=""></div>
+        <div id="pair-stage" class="hidden">
+          <div class="pair-col"><img id="left-image" alt=""></div>
+          <div class="pair-col"><img id="right-image" alt=""></div>
+        </div>
+      </div>
+      <div id="controls-acr" class="controls"></div>
+      <div id="controls-pair" class="controls hidden"></div>
+      <div id="hint"></div>
+      <div id="status"></div>
+    </section>
+
+    <!-- 3. done -->
+    <section id="done-view" class="view hidden">
+      <div class="card">
+        <h1>实验结束</h1>
+        <p id="done-summary"></p>
+        <p id="done-filename" class="mono"></p>
+        <div class="form-actions">
+          <button id="btn-download-csv" class="primary" type="button">重新下载结果 CSV</button>
+          <button id="btn-download-log" class="ghost" type="button">下载原始日志 JSONL</button>
+        </div>
+        <p class="small" style="margin-top:16px">
+          请把 <span class="mono">result_*.csv</span> 发回给实验负责人。<br>
+          <a href="index.html">返回首页</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- overlay: instructions / calibration / break -->
+  <div id="overlay" class="hidden">
+    <div class="overlay-card">
+      <h2 id="overlay-title"></h2>
+      <img id="overlay-image" class="hidden" alt="">
+      <div id="overlay-lines"></div>
+      <button id="overlay-btn" class="primary" type="button">继续</button>
+      <p id="overlay-hint" class="small"></p>
+    </div>
+  </div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/csv.js"></script>
+  <script src="assets/study.js"></script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+/* Browser study runner: form -> instructions -> (ACR calibration) -> trials -> CSV.
+   Mirrors app/acr_study.py + app/pairwise_study.py + export_csv.py. */
+(function () {
+  "use strict";
+
+  var C = window.StudyCore;
+  var CSV = window.StudyCsv;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ------------------------------------------------------------------ config
+  var params = new URLSearchParams(window.location.search);
+  var MODE = params.get("mode") === "pairwise" ? "pairwise" : "acr";
+  var SET = params.get("set") === "demo" ? "demo" : "full";
+  var MANIFEST_URL =
+    MODE === "acr"
+      ? (SET === "demo" ? "demo_manifest.json" : "manifest.json")
+      : (SET === "demo" ? "demo_pairs_manifest.json" : "manifest.json");
+  var REPEAT_FRAC = SET === "demo" ? 0 : 0.1;
+  var PRACTICE_N = SET === "demo" ? 0 : 3;
+  var BREAK_EVERY = 40;
+  var MIN_VIEW_MS = 500;
+  var BACKUP_KEY = "iqs_backup_v1_" + MODE + "_" + SET;
+  var seedParam = params.get("seed");
+  var URL_SEED = seedParam !== null && seedParam !== "" && isFinite(Number(seedParam)) ? Number(seedParam) : null;
+
+  var ACR_INSTRUCTIONS = [
+    "本实验会逐张展示图片，请为每张图的「整体质量」打分。",
+    "",
+    "1 = 很差    2 = 较差    3 = 一般    4 = 较好    5 = 很好",
+    "",
+    "· 键盘 1–5 评分，也可以点下方按钮",
+    "· Backspace 返回上一张（可改分）",
+    "· 正式开始前会先展示两张基准图（原图 / 压缩最严重）",
+    "· 每 40 张会提示休息",
+    "",
+    "请按正常观看距离、屏幕亮度评价；不要放大，也不要凑近屏幕。",
+  ];
+  var PAIR_INSTRUCTIONS = [
+    "本实验每次并排展示两张图，请判断哪一张的「整体画质更好」。",
+    "",
+    "1 = 左图更好    2 = 差不多（看不出差别）    3 = 右图更好",
+    "",
+    "· 键盘 1 / 2 / 3 选择，也可以点下方按钮",
+    "· Backspace 返回上一张（可改选）",
+    "· 每 40 次会提示休息",
+    "",
+    "请按正常观看距离、屏幕亮度评价；不要放大，也不要凑近屏幕。",
+  ];
+  var ACR_CAPTIONS = ["1 很差", "2 较差", "3 一般", "4 较好", "5 很好"];
+  var PAIR_SPECS = [
+    ["1  左图更好", "left"],
+    ["2  差不多", "tie"],
+    ["3  右图更好", "right"],
+  ];
+
+  // ------------------------------------------------------------------- state
+  var state = {
+    manifest: null,
+    trials: [],
+    seed: 0,
+    events: [],
+    shown: {},
+    responses: {},
+    index: 0,
+    t0: 0,
+    busy: false,
+    phase: "form",
+    meta: null,
+    calibration: [],
+    overlayAction: null,
+    doneCsv: null,
+    doneName: null,
+    doneLog: null,
+    doneLogName: null,
+  };
+
+  var formView = $("form-view");
+  var studyView = $("study-view");
+  var doneView = $("done-view");
+  var overlay = $("overlay");
+
+  // -------------------------------------------------------------------- time
+  function pad(n, len) {
+    return String(n).padStart(len || 2, "0");
+  }
+  function isoNow() {
+    var d = new Date();
+    return (
+      d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+      "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) +
+      "." + pad(d.getMilliseconds(), 3)
+    );
+  }
+
+  // ----------------------------------------------------------------- logging
+  function saveBackup() {
+    try {
+      localStorage.setItem(BACKUP_KEY, JSON.stringify({
+        mode: MODE,
+        set: SET,
+        seed: state.seed,
+        meta: state.meta,
+        events: state.events,
+      }));
+    } catch (e) { /* storage full/unavailable: ignore */ }
+  }
+
+  function log(event, fields) {
+    var rec = Object.assign({ ts: isoNow(), event: event }, fields || {});
+    state.events.push(rec);
+    saveBackup();
+    return rec;
+  }
+
+  // ------------------------------------------------------------------ overlay
+  var overlayTitle = $("overlay-title");
+  var overlayLines = $("overlay-lines");
+  var overlayImage = $("overlay-image");
+  var overlayHint = $("overlay-hint");
+  var overlayBtn = $("overlay-btn");
+
+  function showOverlay(opts) {
+    state.overlayAction = opts.action || null;
+    overlayTitle.textContent = opts.title || "";
+    overlayLines.innerHTML = "";
+    (opts.lines || []).forEach(function (line) {
+      var p = document.createElement("p");
+      p.textContent = line;
+      if (!line) p.className = "blank";
+      overlayLines.appendChild(p);
+    });
+    if (opts.image) {
+      overlayImage.src = opts.image;
+      overlayImage.classList.remove("hidden");
+    } else {
+      overlayImage.classList.add("hidden");
+      overlayImage.removeAttribute("src");
+    }
+    overlayBtn.textContent = opts.button || "继续";
+    overlayBtn.classList.toggle("hidden", !opts.action);
+    overlayHint.textContent = opts.hint || "按空格继续";
+    overlay.classList.remove("hidden");
+    state.phase = "overlay";
+  }
+
+  function closeOverlay() {
+    overlay.classList.add("hidden");
+    overlayImage.classList.add("hidden");
+    var action = state.overlayAction;
+    state.overlayAction = null;
+    if (action) action();
+  }
+
+  // ------------------------------------------------------------------ helpers
+  function waitImage(img) {
+    return new Promise(function (resolve) {
+      var done = false;
+      function fin() {
+        if (done) return;
+        done = true;
+        resolve();
+      }
+      if (img.complete && img.naturalWidth > 0) { fin(); return; }
+      img.addEventListener("load", fin, { once: true });
+      img.addEventListener("error", fin, { once: true });
+      setTimeout(fin, 15000);
+    });
+  }
+
+  function toggleFullscreen() {
+    try {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      } else {
+        document.exitFullscreen().catch(function () {});
+      }
+    } catch (e) { /* unsupported */ }
+  }
+
+  function highlight(chip) {
+    if (!chip) return;
+    chip.classList.add("selected");
+    setTimeout(function () { chip.classList.remove("selected"); }, 160);
+  }
+
+  // ----------------------------------------------------------------- trials UI
+  var acrChips = [];
+  var pairChips = {};
+
+  function buildChips() {
+    var acrBox = $("controls-acr");
+    var pairBox = $("controls-pair");
+    acrBox.innerHTML = "";
+    pairBox.innerHTML = "";
+    acrChips = [];
+    pairChips = {};
+    ACR_CAPTIONS.forEach(function (caption, i) {
+      var chip = document.createElement("div");
+      chip.className = "chip";
+      chip.textContent = caption;
+      chip.addEventListener("click", function () { rate(i + 1); });
+      acrBox.appendChild(chip);
+      acrChips.push(chip);
+    });
+    PAIR_SPECS.forEach(function (spec) {
+      var chip = document.createElement("div");
+      chip.className = "chip";
+      chip.textContent = spec[0];
+      chip.addEventListener("click", function () { choose(spec[1]); });
+      pairBox.appendChild(chip);
+      pairChips[spec[1]] = chip;
+    });
+  }
+
+  function showTrial() {
+    if (state.index >= state.trials.length) { finishSession(); return; }
+    var t = state.trials[state.index];
+    state.phase = "loading";
+    state.busy = false;
+    $("status").textContent = "";
+    $("progress").textContent = (state.index + 1) + " / " + state.trials.length;
+
+    var acrStage = $("acr-stage");
+    var pairStage = $("pair-stage");
+    var acrBox = $("controls-acr");
+    var pairBox = $("controls-pair");
+    var prompt = $("prompt");
+
+    var ready;
+    if (MODE === "acr") {
+      acrStage.classList.remove("hidden");
+      pairStage.classList.add("hidden");
+      acrBox.classList.remove("hidden");
+      pairBox.classList.add("hidden");
+      prompt.textContent = "请为下面这张图的整体质量打分（1 = 很差 … 5 = 很好）";
+      var img = $("acr-image");
+      img.src = t.stimulus.path;
+      ready = waitImage(img);
+    } else {
+      acrStage.classList.add("hidden");
+      pairStage.classList.remove("hidden");
+      acrBox.classList.add("hidden");
+      pairBox.classList.remove("hidden");
+      prompt.textContent = "请比较左右两张图，哪一张的整体画质更好？（1 = 左图，2 = 差不多，3 = 右图）";
+      var byId = state.manifest.byId();
+      var leftImg = $("left-image");
+      var rightImg = $("right-image");
+      leftImg.src = byId[t.left].path;
+      rightImg.src = byId[t.right].path;
+      ready = Promise.all([waitImage(leftImg), waitImage(rightImg)]);
+    }
+
+    Promise.resolve(ready).then(function () {
+      // guard: ignore a stale load if the user navigated away meanwhile
+      if (state.trials[state.index] !== t) return;
+      var rec;
+      if (MODE === "acr") {
+        rec = log("trial_shown", {
+          trial: t.index,
+          stimulus: t.stimulus.id,
+          content: t.stimulus.content,
+          codec: t.stimulus.codec,
+          rate: t.stimulus.rate,
+          practice: t.practice,
+          repeat: t.repeat,
+        });
+      } else {
+        rec = log("trial_shown", {
+          trial: t.index,
+          content: t.content,
+          rate: t.rate,
+          a: t.a.id,
+          b: t.b.id,
+          a_codec: t.a.codec,
+          b_codec: t.b.codec,
+          a_rate: t.a.rate,
+          b_rate: t.b.rate,
+          left: t.left,
+          right: t.right,
+          practice: t.practice,
+          repeat: t.repeat,
+        });
+      }
+      state.shown[t.index] = rec;
+      $("status").textContent = t.practice ? "练习（不计入分析）" : "";
+      state.t0 = performance.now();
+      state.busy = false;
+      state.phase = "trial";
+    });
+  }
+
+  function rate(value) {
+    if (state.phase !== "trial" || state.busy) return;
+    var t = state.trials[state.index];
+    var elapsed = performance.now() - state.t0;
+    if (elapsed < MIN_VIEW_MS) {
+      $("status").textContent = "请先观察图片，再打分";
+      return;
+    }
+    state.responses[t.index] = value;
+    log("response", {
+      trial: t.index,
+      stimulus: t.stimulus.id,
+      rating: value,
+      rt_ms: Math.round(elapsed),
+    });
+    state.busy = true;
+    highlight(acrChips[value - 1]);
+    setTimeout(advance, 150);
+  }
+
+  function choose(choice) {
+    if (state.phase !== "trial" || state.busy) return;
+    var t = state.trials[state.index];
+    var elapsed = performance.now() - state.t0;
+    if (elapsed < MIN_VIEW_MS) {
+      $("status").textContent = "请先比较两张图，再选择";
+      return;
+    }
+    state.responses[t.index] = choice;
+    log("response", {
+      trial: t.index,
+      choice: choice,
+      winner: C.pairWinner(t, choice),
+      rt_ms: Math.round(elapsed),
+    });
+    state.busy = true;
+    highlight(pairChips[choice]);
+    setTimeout(advance, 150);
+  }
+
+  function advance() {
+    state.busy = false;
+    state.index += 1;
+    if (state.index >= state.trials.length) { finishSession(); return; }
+    if (state.index % BREAK_EVERY === 0) {
+      showOverlay({
+        title: "休息一下",
+        lines: ["已完成一部分，可以活动一下眼睛。", "", "准备好后按空格继续。"],
+        button: "继续",
+        hint: "按空格 / 回车继续",
+        action: showTrial,
+      });
+      return;
+    }
+    showTrial();
+  }
+
+  function back() {
+    if (state.phase !== "trial" || state.busy || state.index === 0) return;
+    log("revisit", { trial: state.index });
+    state.index -= 1;
+    showTrial();
+  }
+
+  // ---------------------------------------------------------------- ACR start
+  function buildCalibration() {
+    var refs = state.manifest.stimuli().filter(function (s) { return s.isReference; });
+    if (!refs.length) return Promise.resolve([]);
+    var items = [{
+      path: refs[0].path,
+      title: "先看两张基准图（1/2）：原图",
+      lines: ["这是原始无损图，代表「很好 5 分」的一端。", "", "接下来的评分都请以它为参照。"],
+    }];
+    var candidates = state.manifest.stimuli().filter(function (s) {
+      return !s.isReference && !s.isAnchor;
+    });
+    if (!candidates.length) return Promise.resolve(items);
+    var sizes = candidates.map(function (s) {
+      return fetch(s.path, { method: "HEAD", cache: "force-cache" })
+        .then(function (r) {
+          var len = Number(r.headers.get("content-length"));
+          return { s: s, size: isFinite(len) && len > 0 ? len : Infinity };
+        })
+        .catch(function () { return { s: s, size: Infinity }; });
+    });
+    return Promise.all(sizes).then(function (list) {
+      list.sort(function (a, b) { return a.size - b.size; });
+      var worst = list[0].s;
+      items.push({
+        path: worst.path,
+        title: "先看两张基准图（2/2）：压缩最明显",
+        lines: ["这是压缩最严重的一张，代表「很差 1 分」的一端。", "", "正式开始时图片会随机出现，不会标注哪张是原图。"],
+      });
+      return items;
+    });
+  }
+
+  function showCalibration(i) {
+    if (i >= state.calibration.length) { showTrial(); return; }
+    var item = state.calibration[i];
+    log("calibration_shown", { stage: i + 1, image: item.path });
+    showOverlay({
+      title: item.title,
+      lines: item.lines,
+      image: item.path,
+      button: "继续",
+      hint: "看完后按空格 / 回车继续",
+      action: function () { showCalibration(i + 1); },
+    });
+  }
+
+  function startFlow() {
+    if (MODE === "acr") {
+      state.phase = "loading";
+      buildCalibration().then(function (items) {
+        state.calibration = items;
+        if (items.length) showCalibration(0);
+        else showTrial();
+      });
+    } else {
+      showTrial();
+    }
+  }
+
+  // ------------------------------------------------------------ form / session
+  function showForm() {
+    formView.classList.remove("hidden");
+    studyView.classList.add("hidden");
+    doneView.classList.add("hidden");
+    state.phase = "form";
+  }
+
+  function submitForm() {
+    var subject = $("subject-input").value.trim();
+    if (!subject) {
+      $("form-hint").textContent = "请先填写被试编号（用代号即可，例如 P01）。";
+      $("subject-input").focus();
+      return;
+    }
+    if (!$("consent-check").checked) {
+      $("form-hint").textContent = "请先勾选「我了解…」这一项。";
+      return;
+    }
+    var meta = {
+      subject: subject,
+      age: $("age-select").value,
+      gender: $("gender-select").value,
+      color_vision: $("color-select").value,
+      vision: "",
+      display: screen.width + "x" + screen.height + "@" + (window.devicePixelRatio || 1),
+      notes: "consent=yes",
+    };
+    state.meta = meta;
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      }
+    } catch (e) { /* ignore */ }
+
+    formView.classList.add("hidden");
+    studyView.classList.remove("hidden");
+    doneView.classList.add("hidden");
+    $("study-title").textContent = MODE === "acr" ? "图像质量评分" : "图像画质对比";
+    $("hint").textContent =
+      MODE === "acr"
+        ? "键盘 1–5 打分，或点击下方按钮 · Backspace 返回上一题 · F 切换全屏"
+        : "键盘 1 左图 / 2 差不多 / 3 右图，或点击下方按钮 · Backspace 返回上一题 · F 切换全屏";
+
+    log("session_start", {
+      protocol: MODE,
+      subject: subject,
+      meta: meta,
+      manifest: MANIFEST_URL,
+      manifest_sha256: null,
+      n_trials: state.trials.length,
+      repeat_frac: REPEAT_FRAC,
+      practice_n: PRACTICE_N,
+      seed: state.seed,
+      screen: [screen.width, screen.height],
+      fullscreen: document.fullscreenElement != null,
+      viewport: [window.innerWidth, window.innerHeight],
+      dpr: window.devicePixelRatio || 1,
+    });
+
+    showOverlay({
+      title: "开始前",
+      lines: MODE === "acr" ? ACR_INSTRUCTIONS : PAIR_INSTRUCTIONS,
+      button: "开始",
+      hint: "按空格 / 回车开始",
+      action: startFlow,
+    });
+  }
+
+  function restoreBackup(backup) {
+    state.events = backup.events || [];
+    state.meta = backup.meta || null;
+    state.seed = Number(backup.seed) || state.seed;
+    state.shown = {};
+    state.responses = {};
+    for (var i = 0; i < state.events.length; i++) {
+      var rec = state.events[i];
+      if (rec.event === "trial_shown") state.shown[Number(rec.trial)] = rec;
+      else if (rec.event === "response") state.responses[Number(rec.trial)] = rec;
+    }
+    var lastShown = -1;
+    Object.keys(state.shown).forEach(function (k) {
+      lastShown = Math.max(lastShown, Number(k));
+    });
+    var resume = lastShown < 0 ? 0 : (state.responses[lastShown] !== undefined ? lastShown + 1 : lastShown);
+    state.index = Math.min(resume, state.trials.length);
+    formView.classList.add("hidden");
+    studyView.classList.remove("hidden");
+    doneView.classList.add("hidden");
+    if (state.index >= state.trials.length) { finishSession(); return; }
+    // re-show the current (or next) trial; overlay is hidden already
+    showTrial();
+  }
+
+  function finishSession() {
+    state.phase = "done";
+    log("session_end", {
+      completed: true,
+      responses: Object.keys(state.responses).length,
+      trials: state.trials.length,
+    });
+    try { localStorage.removeItem(BACKUP_KEY); } catch (e) { /* ignore */ }
+
+    var result = CSV.sessionRows(state.events);
+    state.doneCsv = CSV.rowsToCsv(result.rows);
+    state.doneName = CSV.csvFileName(result.session);
+    state.doneLog = CSV.jsonlText(state.events);
+    state.doneLogName = "log_" + CSV.safeName(state.meta ? state.meta.subject : "anon") +
+      "_" + MODE + "_" + CSV.stampFromIso(result.session.startedAt) + ".jsonl";
+
+    CSV.download(state.doneName, "\ufeff" + state.doneCsv, "text/csv;charset=utf-8");
+
+    studyView.classList.add("hidden");
+    doneView.classList.remove("hidden");
+    $("done-summary").textContent = "感谢参与！共完成 " + Object.keys(state.responses).length +
+      " 个" + (MODE === "acr" ? "评分" : "比较") + "。结果文件已自动下载：";
+    $("done-filename").textContent = state.doneName;
+  }
+
+  // --------------------------------------------------------------- keyboard
+  document.addEventListener("keydown", function (e) {
+    if (state.phase === "form") {
+      if (e.key === "Enter" && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) {
+        e.preventDefault();
+        submitForm();
+      }
+      return;
+    }
+    if (!overlay.classList.contains("hidden")) {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        if (state.overlayAction) closeOverlay();
+      }
+      return;
+    }
+    if (e.key === "f" || e.key === "F") {
+      toggleFullscreen();
+      return;
+    }
+    if (state.phase !== "trial") return;
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      back();
+      return;
+    }
+    if (MODE === "acr") {
+      if (/^[1-5]$/.test(e.key)) {
+        e.preventDefault();
+        rate(Number(e.key));
+      }
+    } else {
+      if (e.key === "1") { e.preventDefault(); choose("left"); }
+      else if (e.key === "2") { e.preventDefault(); choose("tie"); }
+      else if (e.key === "3") { e.preventDefault(); choose("right"); }
+    }
+  });
+
+  // ---------------------------------------------------------------- wiring
+  $("overlay-btn").addEventListener("click", function () {
+    if (state.overlayAction) closeOverlay();
+  });
+  $("btn-start").addEventListener("click", submitForm);
+  $("btn-cancel-form").addEventListener("click", function () {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = "index.html";
+  });
+  $("btn-download-csv").addEventListener("click", function () {
+    if (state.doneCsv) CSV.download(state.doneName, "\ufeff" + state.doneCsv, "text/csv;charset=utf-8");
+  });
+  $("btn-download-log").addEventListener("click", function () {
+    if (state.doneLog) CSV.download(state.doneLogName, state.doneLog, "application/x-ndjson;charset=utf-8");
+  });
+  $("btn-restore").addEventListener("click", function () {
+    try {
+      var raw = localStorage.getItem(BACKUP_KEY);
+      if (!raw) return;
+      restoreBackup(JSON.parse(raw));
+    } catch (e) {
+      $("form-hint").textContent = "无法恢复上次进度，请重新开始。";
+    }
+  });
+
+  // ------------------------------------------------------------------- init
+  async function init() {
+    buildChips();
+    $("form-title").textContent = MODE === "acr" ? "图像质量评分（ACR）" : "图像画质对比（Pairwise）";
+    $("form-lead").textContent =
+      (SET === "demo" ? "演示模式：" : "正式实验：") +
+      (MODE === "acr"
+        ? "逐张展示图片，按 1–5 打分（整体质量）。时长约 " + (SET === "demo" ? "2" : "15–18") + " 分钟。"
+        : "两张图并排，选择整体画质更好的一张（可判平局）。时长约 " + (SET === "demo" ? "2" : "8–10") + " 分钟。") +
+      " 请用电脑浏览器并保持全屏。";
+
+    try {
+      state.manifest = await C.loadManifest(MANIFEST_URL);
+    } catch (err) {
+      $("form-hint").textContent = "加载刺激清单失败：" + (err && err.message ? err.message : err);
+      return;
+    }
+    state.seed = URL_SEED !== null ? URL_SEED : C.pickSeed();
+    console.log("[IQS] seed =", state.seed, "（复现时在 URL 加 ?seed=" + state.seed + "）");
+    try {
+      var rng = C.makeRng(state.seed);
+      state.trials = MODE === "acr"
+        ? C.buildAcrTrials(state.manifest, rng, { repeatFrac: REPEAT_FRAC, practiceN: PRACTICE_N })
+        : C.buildPairwiseTrials(state.manifest, rng, { repeatFrac: REPEAT_FRAC, practiceN: PRACTICE_N });
+    } catch (err) {
+      $("form-hint").textContent = "生成试次失败：" + (err && err.message ? err.message : err);
+      return;
+    }
+
+    // restore offer
+    try {
+      var raw = localStorage.getItem(BACKUP_KEY);
+      if (raw) {
+        var backup = JSON.parse(raw);
+        if (backup && backup.events && backup.events.length) {
+          var answered = 0;
+          Object.keys(state.shown).forEach(function () {});
+          var respCount = 0;
+          backup.events.forEach(function (rec) {
+            if (rec.event === "response") respCount += 1;
+            if (rec.event === "trial_shown" && rec.practice === false) answered += 1;
+          });
+          if (respCount > 0) {
+            var who = backup.meta && backup.meta.subject ? backup.meta.subject : "未知";
+            $("restore-text").textContent =
+              "发现上次未完成的测试（被试 " + who + "，已作答 " + respCount + " 题）。是否继续？";
+            $("restore-box").classList.remove("hidden");
+          } else {
+            localStorage.removeItem(BACKUP_KEY);
+          }
+        }
+      }
+    } catch (e) { /* ignore */ }
+
+    showForm();
+  }
+
+  init();
+})();

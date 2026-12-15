@@ -1,0 +1,58 @@
+{
+  "name": "demo-6",
+  "protocol": "any",
+  "seed": 0,
+  "notes": "demo only: first 2 contents x (REF, CADC, H265) = 6 stimuli; regenerate with make_demo_manifest.py --mode acr",
+  "contents": [
+    {
+      "id": "kodim01",
+      "reference": "samples/GT/kodim01.png",
+      "stimuli": [
+        {
+          "id": "kodim01__CADC__single",
+          "codec": "CADC",
+          "rate": "single",
+          "path": "samples/CADC/kodim01.png"
+        },
+        {
+          "id": "kodim01__H265__single",
+          "codec": "H265",
+          "rate": "single",
+          "path": "samples/H265/kodim01_qp47.png"
+        },
+        {
+          "id": "kodim01__REF__reference",
+          "codec": "REF",
+          "rate": "reference",
+          "path": "samples/GT/kodim01.png",
+          "is_reference": true
+        }
+      ]
+    },
+    {
+      "id": "kodim02",
+      "reference": "samples/GT/kodim02.png",
+      "stimuli": [
+        {
+          "id": "kodim02__CADC__single",
+          "codec": "CADC",
+          "rate": "single",
+          "path": "samples/CADC/kodim02.png"
+        },
+        {
+          "id": "kodim02__H265__single",
+          "codec": "H265",
+          "rate": "single",
+          "path": "samples/H265/kodim02_qp47.png"
+        },
+        {
+          "id": "kodim02__REF__reference",
+          "codec": "REF",
+          "rate": "reference",
+          "path": "samples/GT/kodim02.png",
+          "is_reference": true
+        }
+      ]
+    }
+  ]
+}
