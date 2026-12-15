@@ -11,7 +11,8 @@
   var params = new URLSearchParams(window.location.search);
   var MODE = params.get("mode") === "pairwise" ? "pairwise" : "acr";
   var SET = params.get("set") === "demo" ? "demo" : "full";
-  var USE_LOUPE = SET === "demo";
+  // Both demo and formal use the follow-cursor 1.5x loupe (no fixed panes).
+  var USE_LOUPE = true;
   var SESSION_ID = (MODE === "acr" && SET === "full") ? (params.get("session") === "2" ? 2 : 1) : null;
   var MANIFEST_URL =
     MODE === "acr"
@@ -440,7 +441,7 @@
   // ------------------------------------------------------- 1:1 / 1:2 inspection
   // Follow-cursor loupe: on pointer move over the image, show a floating
   // 1.5x (1 image px = 1.5 CSS px) crop around the cursor; the same region is
-  // marked on the main image. Formal mode uses fixed 1.5x panes instead.
+  // marked on the main image. Used in both demo and formal modes.
   var ACR_CROP = 480;
   var PAIR_CROP = 300;
   var LOUPE_SCALE = 1.5;
