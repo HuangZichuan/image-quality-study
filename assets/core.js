@@ -53,6 +53,7 @@
         rate: String(item.rate === undefined ? "single" : item.rate),
         path: base + String(item.path),
         bpp: item.bpp === undefined || item.bpp === null ? null : Number(item.bpp),
+        size: item.size === undefined || item.size === null ? null : Number(item.size),
         isAnchor: Boolean(item.is_anchor),
         isReference: Boolean(item.is_reference),
       }));

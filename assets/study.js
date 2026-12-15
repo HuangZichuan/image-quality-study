@@ -72,6 +72,7 @@
     doneName: null,
     doneLog: null,
     doneLogName: null,
+    preload: { done: false, total: 0, failed: [] },
   };
 
   var formView = $("form-view");
@@ -164,6 +165,91 @@
       img.addEventListener("load", fin, { once: true });
       img.addEventListener("error", fin, { once: true });
       setTimeout(fin, 15000);
+    });
+  }
+
+  // ------------------------------------------------------------- preloading
+  // Fetch every stimulus image up-front so a trial never waits on the network.
+  // Runs in the background while the participant fills in the form.
+  var PRELOAD_CONCURRENCY = 6;
+  var preloadCache = {};
+
+  function preloadOne(path) {
+    return new Promise(function (resolve) {
+      var cached = preloadCache[path];
+      if (cached && cached.complete && cached.naturalWidth > 0) { resolve(true); return; }
+      var img = new Image();
+      preloadCache[path] = img;
+      var settled = false;
+      function fin(ok) {
+        if (settled) return;
+        settled = true;
+        img.onload = img.onerror = null;
+        clearTimeout(timer);
+        if (ok && img.decode) { img.decode().catch(function () {}); }
+        resolve(ok);
+      }
+      var timer = setTimeout(function () { fin(false); }, 30000);
+      img.onload = function () { fin(true); };
+      img.onerror = function () { fin(false); };
+      img.src = path;
+    });
+  }
+
+  function preloadImages(paths, onProgress) {
+    var queue = paths.slice();
+    var failed = [];
+    var loaded = 0;
+    function worker() {
+      if (!queue.length) return Promise.resolve();
+      var p = queue.shift();
+      return preloadOne(p).then(function (ok) {
+        if (ok) loaded += 1; else failed.push(p);
+        if (onProgress) onProgress(loaded, paths.length, failed.length);
+        return worker();
+      });
+    }
+    var workers = [];
+    for (var i = 0; i < Math.min(PRELOAD_CONCURRENCY, queue.length); i++) workers.push(worker());
+    return Promise.all(workers).then(function () { return failed; });
+  }
+
+  function preloadPaths() {
+    var seen = {};
+    var paths = [];
+    state.manifest.stimuli().forEach(function (s) {
+      if (!seen[s.path]) { seen[s.path] = true; paths.push(s.path); }
+    });
+    return paths;
+  }
+
+  function startPreload() {
+    var status = $("preload-status");
+    var paths = preloadPaths();
+    state.preload = { done: false, total: paths.length, failed: [] };
+    $("btn-start").disabled = true;
+    $("btn-restore").disabled = true;
+    if (status) {
+      status.classList.remove("hint-error");
+      status.textContent = "正在预加载图片 0/" + paths.length + "…（可以同时填写上方信息）";
+    }
+    preloadImages(paths, function (loaded, total) {
+      if (status && !state.preload.done) {
+        status.textContent = "正在预加载图片 " + loaded + "/" + total + "…（可以同时填写上方信息）";
+      }
+    }).then(function (failed) {
+      state.preload.done = true;
+      state.preload.failed = failed;
+      if (failed.length) {
+        if (status) {
+          status.textContent = "有 " + failed.length + " 张图片预加载失败，请检查网络后刷新页面重试。";
+          status.classList.add("hint-error");
+        }
+        return;
+      }
+      if (status) status.textContent = "图片已全部就绪（" + paths.length + "/" + paths.length + "），可以开始。";
+      $("btn-start").disabled = false;
+      $("btn-restore").disabled = false;
     });
   }
 
@@ -367,6 +453,9 @@
     });
     if (!candidates.length) return Promise.resolve(items);
     var sizes = candidates.map(function (s) {
+      if (s.size !== null && isFinite(s.size) && s.size > 0) {
+        return Promise.resolve({ s: s, size: s.size });
+      }
       return fetch(s.path, { method: "HEAD", cache: "force-cache" })
         .then(function (r) {
           var len = Number(r.headers.get("content-length"));
@@ -430,6 +519,14 @@
     }
     if (!$("consent-check").checked) {
       $("form-hint").textContent = "请先勾选「我了解…」这一项。";
+      return;
+    }
+    if (!state.preload.done) {
+      $("form-hint").textContent = "图片还在预加载，请稍候再开始…";
+      return;
+    }
+    if (state.preload.failed.length) {
+      $("form-hint").textContent = "有图片预加载失败，请检查网络后刷新页面重试。";
       return;
     }
     var meta = {
@@ -623,6 +720,8 @@
       $("form-hint").textContent = "生成试次失败：" + (err && err.message ? err.message : err);
       return;
     }
+
+    startPreload();
 
     // restore offer
     try {

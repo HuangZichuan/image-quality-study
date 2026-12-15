@@ -12,20 +12,23 @@
           "id": "kodim01__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim01.png"
+          "path": "samples/CADC/kodim01.png",
+          "size": 701338
         },
         {
           "id": "kodim01__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim01_qp47.png"
+          "path": "samples/H265/kodim01_qp47.png",
+          "size": 230454
         },
         {
           "id": "kodim01__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim01.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 736501
         }
       ]
     },
@@ -37,20 +40,23 @@
           "id": "kodim02__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim02.png"
+          "path": "samples/CADC/kodim02.png",
+          "size": 579877
         },
         {
           "id": "kodim02__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim02_qp47.png"
+          "path": "samples/H265/kodim02_qp47.png",
+          "size": 138723
         },
         {
           "id": "kodim02__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim02.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 617995
         }
       ]
     },
@@ -62,20 +68,23 @@
           "id": "kodim03__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim03.png"
+          "path": "samples/CADC/kodim03.png",
+          "size": 541506
         },
         {
           "id": "kodim03__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim03_qp47.png"
+          "path": "samples/H265/kodim03_qp47.png",
+          "size": 174160
         },
         {
           "id": "kodim03__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim03.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 502888
         }
       ]
     },
@@ -87,20 +96,23 @@
           "id": "kodim04__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim04.png"
+          "path": "samples/CADC/kodim04.png",
+          "size": 568945
         },
         {
           "id": "kodim04__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim04_qp47.png"
+          "path": "samples/H265/kodim04_qp47.png",
+          "size": 217596
         },
         {
           "id": "kodim04__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim04.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 637432
         }
       ]
     },
@@ -112,20 +124,23 @@
           "id": "kodim05__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim05.png"
+          "path": "samples/CADC/kodim05.png",
+          "size": 695962
         },
         {
           "id": "kodim05__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim05_qp47.png"
+          "path": "samples/H265/kodim05_qp47.png",
+          "size": 426053
         },
         {
           "id": "kodim05__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim05.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 785610
         }
       ]
     },
@@ -137,20 +152,23 @@
           "id": "kodim06__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim06.png"
+          "path": "samples/CADC/kodim06.png",
+          "size": 646978
         },
         {
           "id": "kodim06__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim06_qp47.png"
+          "path": "samples/H265/kodim06_qp47.png",
+          "size": 177951
         },
         {
           "id": "kodim06__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim06.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 618959
         }
       ]
     },
@@ -162,20 +180,23 @@
           "id": "kodim07__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim07.png"
+          "path": "samples/CADC/kodim07.png",
+          "size": 555227
         },
         {
           "id": "kodim07__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim07_qp47.png"
+          "path": "samples/H265/kodim07_qp47.png",
+          "size": 260446
         },
         {
           "id": "kodim07__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim07.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 566322
         }
       ]
     },
@@ -187,20 +208,23 @@
           "id": "kodim08__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim08.png"
+          "path": "samples/CADC/kodim08.png",
+          "size": 659707
         },
         {
           "id": "kodim08__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim08_qp47.png"
+          "path": "samples/H265/kodim08_qp47.png",
+          "size": 360310
         },
         {
           "id": "kodim08__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim08.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 788470
         }
       ]
     },
@@ -212,20 +236,23 @@
           "id": "kodim09__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim09.png"
+          "path": "samples/CADC/kodim09.png",
+          "size": 553327
         },
         {
           "id": "kodim09__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim09_qp47.png"
+          "path": "samples/H265/kodim09_qp47.png",
+          "size": 159260
         },
         {
           "id": "kodim09__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim09.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 582899
         }
       ]
     },
@@ -237,20 +264,23 @@
           "id": "kodim10__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim10.png"
+          "path": "samples/CADC/kodim10.png",
+          "size": 543446
         },
         {
           "id": "kodim10__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim10_qp47.png"
+          "path": "samples/H265/kodim10_qp47.png",
+          "size": 196108
         },
         {
           "id": "kodim10__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim10.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 593463
         }
       ]
     },
@@ -262,20 +292,23 @@
           "id": "kodim11__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim11.png"
+          "path": "samples/CADC/kodim11.png",
+          "size": 604609
         },
         {
           "id": "kodim11__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim11_qp47.png"
+          "path": "samples/H265/kodim11_qp47.png",
+          "size": 182376
         },
         {
           "id": "kodim11__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim11.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 621023
         }
       ]
     },
@@ -287,20 +320,23 @@
           "id": "kodim12__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim12.png"
+          "path": "samples/CADC/kodim12.png",
+          "size": 534033
         },
         {
           "id": "kodim12__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim12_qp47.png"
+          "path": "samples/H265/kodim12_qp47.png",
+          "size": 124553
         },
         {
           "id": "kodim12__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim12.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 531024
         }
       ]
     },
@@ -312,20 +348,23 @@
           "id": "kodim13__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim13.png"
+          "path": "samples/CADC/kodim13.png",
+          "size": 788645
         },
         {
           "id": "kodim13__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim13_qp47.png"
+          "path": "samples/H265/kodim13_qp47.png",
+          "size": 333212
         },
         {
           "id": "kodim13__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim13.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 822712
         }
       ]
     },
@@ -337,20 +376,23 @@
           "id": "kodim14__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim14.png"
+          "path": "samples/CADC/kodim14.png",
+          "size": 665382
         },
         {
           "id": "kodim14__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim14_qp47.png"
+          "path": "samples/H265/kodim14_qp47.png",
+          "size": 321189
         },
         {
           "id": "kodim14__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim14.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 692201
         }
       ]
     },
@@ -362,20 +404,23 @@
           "id": "kodim15__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim15.png"
+          "path": "samples/CADC/kodim15.png",
+          "size": 580577
         },
         {
           "id": "kodim15__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim15_qp47.png"
+          "path": "samples/H265/kodim15_qp47.png",
+          "size": 199346
         },
         {
           "id": "kodim15__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim15.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 612582
         }
       ]
     },
@@ -387,20 +432,23 @@
           "id": "kodim16__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim16.png"
+          "path": "samples/CADC/kodim16.png",
+          "size": 564804
         },
         {
           "id": "kodim16__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim16_qp47.png"
+          "path": "samples/H265/kodim16_qp47.png",
+          "size": 150830
         },
         {
           "id": "kodim16__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim16.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 534247
         }
       ]
     },
@@ -412,20 +460,23 @@
           "id": "kodim17__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim17.png"
+          "path": "samples/CADC/kodim17.png",
+          "size": 568636
         },
         {
           "id": "kodim17__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim17_qp47.png"
+          "path": "samples/H265/kodim17_qp47.png",
+          "size": 206716
         },
         {
           "id": "kodim17__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim17.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 602078
         }
       ]
     },
@@ -437,20 +488,23 @@
           "id": "kodim18__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim18.png"
+          "path": "samples/CADC/kodim18.png",
+          "size": 653790
         },
         {
           "id": "kodim18__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim18_qp47.png"
+          "path": "samples/H265/kodim18_qp47.png",
+          "size": 286706
         },
         {
           "id": "kodim18__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim18.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 780947
         }
       ]
     },
@@ -462,20 +516,23 @@
           "id": "kodim19__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim19.png"
+          "path": "samples/CADC/kodim19.png",
+          "size": 611141
         },
         {
           "id": "kodim19__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim19_qp47.png"
+          "path": "samples/H265/kodim19_qp47.png",
+          "size": 214109
         },
         {
           "id": "kodim19__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim19.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 671476
         }
       ]
     },
@@ -487,20 +544,23 @@
           "id": "kodim20__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim20.png"
+          "path": "samples/CADC/kodim20.png",
+          "size": 520354
         },
         {
           "id": "kodim20__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim20_qp47.png"
+          "path": "samples/H265/kodim20_qp47.png",
+          "size": 154818
         },
         {
           "id": "kodim20__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim20.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 492462
         }
       ]
     },
@@ -512,20 +572,23 @@
           "id": "kodim21__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim21.png"
+          "path": "samples/CADC/kodim21.png",
+          "size": 639538
         },
         {
           "id": "kodim21__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim21_qp47.png"
+          "path": "samples/H265/kodim21_qp47.png",
+          "size": 207615
         },
         {
           "id": "kodim21__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim21.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 637051
         }
       ]
     },
@@ -537,20 +600,23 @@
           "id": "kodim22__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim22.png"
+          "path": "samples/CADC/kodim22.png",
+          "size": 619387
         },
         {
           "id": "kodim22__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim22_qp47.png"
+          "path": "samples/H265/kodim22_qp47.png",
+          "size": 227692
         },
         {
           "id": "kodim22__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim22.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 701970
         }
       ]
     },
@@ -562,20 +628,23 @@
           "id": "kodim23__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim23.png"
+          "path": "samples/CADC/kodim23.png",
+          "size": 535139
         },
         {
           "id": "kodim23__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim23_qp47.png"
+          "path": "samples/H265/kodim23_qp47.png",
+          "size": 260405
         },
         {
           "id": "kodim23__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim23.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 557596
         }
       ]
     },
@@ -587,20 +656,23 @@
           "id": "kodim24__CADC__single",
           "codec": "CADC",
           "rate": "single",
-          "path": "samples/CADC/kodim24.png"
+          "path": "samples/CADC/kodim24.png",
+          "size": 634159
         },
         {
           "id": "kodim24__H265__single",
           "codec": "H265",
           "rate": "single",
-          "path": "samples/H265/kodim24_qp47.png"
+          "path": "samples/H265/kodim24_qp47.png",
+          "size": 297400
         },
         {
           "id": "kodim24__REF__reference",
           "codec": "REF",
           "rate": "reference",
           "path": "samples/GT/kodim24.png",
-          "is_reference": true
+          "is_reference": true,
+          "size": 706397
         }
       ]
     }

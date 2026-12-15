@@ -67,13 +67,14 @@ docs/参与说明.md        发给被试的说明
 
 - **ACR**：5 级（1 很差 … 5 很好）。正式 72 张（含 REF 隐藏参考 24 张）+ 7 隐藏重复 + 3 练习 = 82 题；开始前先看两张基准图（GT 原图 `kodim01`、画面失真最明显的样例）。
 - **Pairwise**：每次两张并排，`1` 左图更好 / `2` 差不多 / `3` 右图更好。正式 24 对 + 2 隐藏重复 + 3 练习 = 29 次；左右随机；REF 不参与。
+- **图片预加载**：页面打开后立即在后台并发预加载本协议用到的全部图片（并发 6，表单处显示进度）；预加载完成前「开始实验」保持禁用，试次渲染不再等待网络。校准使用的“压缩最明显”样例优先取 manifest 的 `size` 字段，不需要额外 HEAD 请求。
 - 最短观看 0.5 秒；每 40 题提示休息；`Backspace` 可返回上一题；`F` 全屏。
 - 进度自动保存到 `localStorage`，刷新或关闭后在同一浏览器里可恢复；换浏览器 / 清缓存会丢失。
 - `session_start` 会记录屏幕分辨率、`devicePixelRatio`、视口和全屏状态，供分析时检查显示条件。
 
 ## 修改刺激
 
-替换 `samples/` 下图片并重新生成 manifest（可用桌面版 `app/build_manifest.py --include-reference`，或手工编辑 JSON；路径相对 manifest 所在目录）。带 `is_reference: true` 的 REF 只参与 ACR（评分与校准），Pairwise 会跳过。
+替换 `samples/` 下图片并重新生成 manifest（可用桌面版 `app/build_manifest.py --include-reference`，会顺带写入每个刺激的 `size`；或手工编辑 JSON；路径相对 manifest 所在目录，`size` 缺省时校准自动回退 HEAD 检测）。带 `is_reference: true` 的 REF 只参与 ACR（评分与校准），Pairwise 会跳过。
 
 ## 已知限制
 

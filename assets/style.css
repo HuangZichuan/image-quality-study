@@ -85,6 +85,7 @@ body.page { overflow: auto; }
 .consent input { margin-top: 3px; }
 
 .hint-error { min-height: 20px; color: var(--accent); font-size: 13px; margin-top: 4px; }
+.hint-preload { min-height: 20px; color: var(--muted); font-size: 13px; margin-top: 4px; }
 
 .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 
