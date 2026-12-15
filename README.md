@@ -29,7 +29,20 @@ python3 -m http.server 8000
 ## 部署
 
 - **GitHub Pages**：仓库 Settings → Pages → Source 选 *Deploy from a branch* → `main` / `(root)` → Save。
-- **Cloudflare Pages（国内通常更稳）**：Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git → 选本仓库；Build command 留空，Output directory 填 `/`。
+- **Cloudflare Pages（国内通常更稳）**：见下方「Cloudflare Pages 部署」。
+- 仓库根目录的 `_headers` 只在 Cloudflare Pages 生效（`samples/` 与带版本号的 `assets/` 长缓存，HTML/manifest 不缓存），用于让页面更新即时生效。
+
+### Cloudflare Pages 部署
+
+1. 注册/登录 <https://dash.cloudflare.com>（免费账号即可，不需要域名，也不需要绑卡）。
+2. 左侧 **Workers & Pages** → **Create** → **Pages** → **Connect to Git**。
+3. 授权 GitHub，选择仓库 `HuangZichuan/image-quality-study`，Production branch 选 `main`。
+4. 构建设置：**Framework preset** 选 `None`；**Build command 留空**；**Build output directory** 填 `/`（若界面不接受可填 `.`）。
+5. 点 **Save and Deploy**；1–2 分钟后得到 `https://<project-name>.pages.dev`，即为国内可用的正式链接（首次部署后每次 push 到 main 会自动重新部署）。
+6. 无需域名；如需自定义域名，在 Pages 项目的 **Custom domains** 里绑定，并在域名服务商处按提示加 CNAME。
+7. 日常更新：直接 `git push`，Pages 自动构建。若想手动上传（不接 Git）：`npx wrangler pages deploy . --project-name image-quality-study`。
+
+> 注意：`*.pages.dev` 在国内部分地区可能同样偏慢或被拦截，建议先用手机 4G/5G 测一次；若仍慢，可自定义域名或把 `samples/` 放到国内对象存储/CDN（需相应修改 manifest 里的相对路径为绝对 URL）。
 
 ## 数据回收与分析
 
