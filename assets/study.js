@@ -225,7 +225,7 @@
         if (ok && img.decode) { img.decode().catch(function () {}); }
         resolve(ok);
       }
-      var timer = setTimeout(function () { fin(false); }, 30000);
+      var timer = setTimeout(function () { fin(false); }, 60000);
       var retried = false;
       img.onload = function () { fin(true); };
       img.onerror = function () {
@@ -331,11 +331,31 @@
       status.textContent = text;
       status.classList.toggle("hint-error", !!isError);
     }
+    // 网络抖动/慢速时，失败的图片是整组一起失败（超时或连接重置）；
+    // 自动分批重试，避免让被试手动刷新。
+    function preloadWithRetry(list, rounds, label, onProgress) {
+      return preloadImages(list, onProgress).then(function (failed) {
+        var current = failed;
+        var attempt = 0;
+        function next() {
+          if (!current.length || attempt >= rounds) return Promise.resolve(current);
+          attempt += 1;
+          setStatus(label + "：" + current.length + " 张加载失败，正在重试（" + attempt + "/" + rounds + "）…", true);
+          return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(function () {
+            return preloadImages(current, onProgress).then(function (still) {
+              current = still;
+              return next();
+            });
+          });
+        }
+        return next();
+      });
+    }
     $("btn-start").disabled = true;
     $("btn-restore").disabled = true;
     setStatus("正在预加载前 " + Math.min(PRELOAD_READY_TRIALS, state.trials.length) +
       " 题图片 0/" + prefix.length + "…（可以同时填写上方信息）");
-    preloadImages(prefix, function (loaded, total) {
+    preloadWithRetry(prefix, 2, "前 " + Math.min(PRELOAD_READY_TRIALS, state.trials.length) + " 题图片", function (loaded, total) {
       if (state.preload.done || state.preload.prefixReady) return;
       setStatus("正在预加载前 " + Math.min(PRELOAD_READY_TRIALS, state.trials.length) +
         " 题图片 " + loaded + "/" + total + "…（可以同时填写上方信息）");
@@ -354,7 +374,7 @@
         setStatus("前 " + Math.min(PRELOAD_READY_TRIALS, state.trials.length) +
           " 题图片已就绪，可以开始；其余 " + rest.length + " 张继续在后台加载…");
       }
-      return preloadImages(rest, function (loaded) {
+      return preloadWithRetry(rest, 1, "后续图片", function (loaded) {
         if (state.preload.done) return;
         setStatus("前 " + Math.min(PRELOAD_READY_TRIALS, state.trials.length) +
           " 题图片已就绪，可以开始；后台继续加载 " + (prefix.length + loaded) + "/" + paths.length + "…");
@@ -362,7 +382,7 @@
         state.preload.done = true;
         state.preload.failed = failed;
         if (failed.length) {
-          setStatus("有 " + failed.length + " 张图片预加载失败，做到对应题目时会自动重试；网络恢复后刷新页面更稳妥。", true);
+          setStatus("有 " + failed.length + " 张图片加载失败，做到对应题目时会自动重试；若题目长时间加载不动，请检查网络后刷新页面。", true);
         } else {
           setStatus("图片已全部就绪（" + paths.length + "/" + paths.length + "），可以开始。");
           $("btn-start").disabled = false;
