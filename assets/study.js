@@ -46,7 +46,7 @@
     "请按正常观看距离、屏幕亮度评价；检查窗可用可不用。",
   ];
   var PAIR_INSTRUCTIONS = [
-    "本实验每次并排展示三张图：最左侧是「原图（参考）」，中间是「左图」，右侧是「右图」。",
+    "本实验每次并排展示三张图：最左侧是「原图（参考）」（橙色边框 +「原图 · 参考」角标），中间是「左图」，右侧是「右图」。",
     "请判断左图与右图哪一张的「整体画质更好」（你可以参考原图）。",
     "",
     "1 = 左图更好    2 = 差不多（看不出差别）    3 = 右图更好",
@@ -622,7 +622,7 @@
       pairStage.classList.remove("hidden");
       acrBox.classList.add("hidden");
       pairBox.classList.remove("hidden");
-      prompt.textContent = "最左侧为原图（参考）；请比较左图与右图，哪一张的整体画质更好？（1 = 左图，2 = 差不多，3 = 右图）";
+      prompt.textContent = "最左侧（橙色框）为原图（参考）；请比较左图与右图，哪一张的整体画质更好？（1 = 左图，2 = 差不多，3 = 右图）";
       var byId = state.manifest.byId();
       var leftImg = $("left-image");
       var rightImg = $("right-image");

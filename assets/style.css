@@ -249,6 +249,27 @@ body.loupe-mode .inspect-pane { display: none; }
   overflow: hidden;
 }
 .pair-col .view-pane { flex: 1 1 auto; }
+.pair-col.ref-col {
+  border: 2px solid #ffb74d;
+  background: #2b2823;
+  box-shadow: 0 0 0 1px rgba(255, 183, 77, 0.35) inset;
+}
+.ref-col .inspect-title { color: #ffcc80; }
+.ref-col .inspect-canvas { border-color: #ffb74d; }
+.ref-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: #ffb74d;
+  color: #201a10;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  z-index: 2;
+}
 
 .controls {
   display: flex;
