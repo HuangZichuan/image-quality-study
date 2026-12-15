@@ -26,10 +26,10 @@
   var URL_SEED = seedParam !== null && seedParam !== "" && isFinite(Number(seedParam)) ? Number(seedParam) : null;
 
   var INSPECT_LINE_ACR = USE_LOUPE
-    ? "· 主图按窗口自动缩放；鼠标移到图上任意位置，会弹出跟随鼠标的 1:2 放大窗（取 240×240 原像素，显示为 480×480），被查看区域在主图上用方框标出"
+    ? "· 主图按窗口自动缩放；鼠标移到图上任意位置，会弹出跟随鼠标的 1:2 放大窗（取 480×480 原像素，显示为 960×960；屏幕放不下时自动缩小），被查看区域在主图上用方框标出"
     : "· 主图按窗口自动缩放；右侧有 1:1 原尺寸检查窗：鼠标移到图上任意位置，可查看该区域原始像素";
   var INSPECT_LINE_PAIR = USE_LOUPE
-    ? "· 主图按窗口自动缩放；鼠标移到任一张图上，会弹出跟随鼠标的 1:2 放大窗（取 150×150 原像素，左右各 300×300 并排、同一区域），被查看区域在主图上用方框标出"
+    ? "· 主图按窗口自动缩放；鼠标移到任一张图上，会弹出跟随鼠标的 1:2 放大窗（取 300×300 原像素，左右各 600×600 并排、同一区域；屏幕放不下时自动缩小），被查看区域在主图上用方框标出"
     : "· 主图按窗口自动缩放；左右两图下方各有 1:1 原尺寸检查窗：鼠标移到任一图上，可查看该区域原始像素（左右同步）";
 
   var ACR_INSTRUCTIONS = [
@@ -392,9 +392,11 @@
   // Follow-cursor loupe: on pointer move over the image, show a floating
   // 1:2 (1 image px = 2 CSS px, i.e. 2x zoom) crop around the cursor; the same
   // region is marked on the main image.
-  var ACR_CROP = 240;
-  var PAIR_CROP = 150;
+  var ACR_CROP = 480;
+  var PAIR_CROP = 300;
   var LOUPE_SCALE = 2;
+  var LOUPE_GAP = 8;
+  var LOUPE_CHROME = 20;
   var ACR_PANE_CROP = 360;
   var PAIR_PANE_CROP = 240;
   var LOUPE = $("inspect-loupe");
@@ -444,6 +446,17 @@
     marker.classList.remove("hidden");
   }
 
+  // 1:2 zoom requested (scale 2), but shrink the loupe so it always fits the
+  // viewport; columns = 1 for ACR, 2 for Pairwise.
+  function loupeEffectiveScale(crop, columns) {
+    var pad = 20;
+    var availW = window.innerWidth - pad;
+    var availH = window.innerHeight - pad;
+    var maxByH = (availH - LOUPE_CHROME) / crop;
+    var maxByW = (availW - LOUPE_CHROME - (columns - 1) * LOUPE_GAP) / (crop * columns);
+    return Math.max(1, Math.min(LOUPE_SCALE, maxByH, maxByW));
+  }
+
   function placeLoupe(x, y) {
     if (!LOUPE) return;
     var w = LOUPE.offsetWidth, h = LOUPE.offsetHeight;
@@ -474,16 +487,17 @@
       if (MODE === "acr") {
         var img = $("acr-image");
         if (!img || !img.naturalWidth) return;
-        drawInspect(img, $("loupe-acr"), state.inspect.nx, state.inspect.ny, ACR_CROP, LOUPE_SCALE);
+        drawInspect(img, $("loupe-acr"), state.inspect.nx, state.inspect.ny, ACR_CROP, loupeEffectiveScale(ACR_CROP, 1));
         drawMarker($("acr-marker"), img, state.inspect.nx, state.inspect.ny, ACR_CROP);
       } else {
         var li = $("left-image"), ri = $("right-image");
+        var ps = loupeEffectiveScale(PAIR_CROP, 2);
         if (li && li.naturalWidth) {
-          drawInspect(li, $("loupe-left"), state.inspect.nx, state.inspect.ny, PAIR_CROP, LOUPE_SCALE);
+          drawInspect(li, $("loupe-left"), state.inspect.nx, state.inspect.ny, PAIR_CROP, ps);
           drawMarker($("left-marker"), li, state.inspect.nx, state.inspect.ny, PAIR_CROP);
         }
         if (ri && ri.naturalWidth) {
-          drawInspect(ri, $("loupe-right"), state.inspect.nx, state.inspect.ny, PAIR_CROP, LOUPE_SCALE);
+          drawInspect(ri, $("loupe-right"), state.inspect.nx, state.inspect.ny, PAIR_CROP, ps);
           drawMarker($("right-marker"), ri, state.inspect.nx, state.inspect.ny, PAIR_CROP);
         }
       }
