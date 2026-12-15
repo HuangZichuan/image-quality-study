@@ -11,6 +11,7 @@
   var params = new URLSearchParams(window.location.search);
   var MODE = params.get("mode") === "pairwise" ? "pairwise" : "acr";
   var SET = params.get("set") === "demo" ? "demo" : "full";
+  var USE_LOUPE = SET === "demo";
   var SESSION_ID = (MODE === "acr" && SET === "full") ? (params.get("session") === "2" ? 2 : 1) : null;
   var MANIFEST_URL =
     MODE === "acr"
@@ -24,6 +25,13 @@
   var seedParam = params.get("seed");
   var URL_SEED = seedParam !== null && seedParam !== "" && isFinite(Number(seedParam)) ? Number(seedParam) : null;
 
+  var INSPECT_LINE_ACR = USE_LOUPE
+    ? "· 主图按窗口自动缩放；鼠标移到图上任意位置，会弹出跟随鼠标的 1:1 放大窗（480×480 原像素），被查看区域在主图上用方框标出"
+    : "· 主图按窗口自动缩放；右侧有 1:1 原尺寸检查窗：鼠标移到图上任意位置，可查看该区域原始像素";
+  var INSPECT_LINE_PAIR = USE_LOUPE
+    ? "· 主图按窗口自动缩放；鼠标移到任一张图上，会弹出跟随鼠标的 1:1 放大窗（左右各 300×300 并排，显示同一区域），被查看区域在主图上用方框标出"
+    : "· 主图按窗口自动缩放；左右两图下方各有 1:1 原尺寸检查窗：鼠标移到任一图上，可查看该区域原始像素（左右同步）";
+
   var ACR_INSTRUCTIONS = [
     "本实验会逐张展示图片，请为每张图的「整体质量」打分。",
     "",
@@ -31,7 +39,7 @@
     "",
     "· 键盘 1–5 评分，也可以点下方按钮",
     "· Backspace 返回上一张（可改分）",
-    "· 主图按窗口自动缩放；右侧有 1:1 原尺寸检查窗：鼠标移到图上任意位置，可查看该区域原像素",
+    INSPECT_LINE_ACR,
     "· 正式开始前会先展示两张基准图（原图 / 压缩最严重）",
     "· 每 40 张会提示休息",
     "",
@@ -44,7 +52,7 @@
     "",
     "· 键盘 1 / 2 / 3 选择，也可以点下方按钮",
     "· Backspace 返回上一张（可改选）",
-    "· 主图按窗口自动缩放；下方有 1:1 原尺寸检查窗：鼠标移到任一张图上，两侧同步显示同一区域",
+    INSPECT_LINE_PAIR,
     "· 每 40 次会提示休息",
     "",
     "请按正常观看距离、屏幕亮度评价；检查窗可用可不用。",
@@ -76,7 +84,7 @@
     doneLog: null,
     doneLogName: null,
     preload: { done: false, prefixReady: false, total: 0, prefix: 0, failed: [], prefixFailed: [] },
-    inspect: { nx: 0.5, ny: 0.5, used: false },
+    inspect: { nx: 0.5, ny: 0.5, px: 0, py: 0, used: false, active: false },
   };
 
   var formView = $("form-view");
@@ -381,8 +389,15 @@
   }
 
   // ------------------------------------------------------- 1:1 inspection
-  var ACR_CROP = 360;
-  var PAIR_CROP = 240;
+  // Follow-cursor loupe: on pointer move over the image, show a floating 1:1
+  // (image px = CSS px) crop around the cursor; the same region is marked on
+  // the main image.
+  var ACR_CROP = 480;
+  var PAIR_CROP = 300;
+  var ACR_PANE_CROP = 360;
+  var PAIR_PANE_CROP = 240;
+  var LOUPE = $("inspect-loupe");
+  var LOUPE_OFFSET = 26;
 
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
@@ -427,21 +442,67 @@
     marker.classList.remove("hidden");
   }
 
+  function placeLoupe(x, y) {
+    if (!LOUPE) return;
+    var w = LOUPE.offsetWidth, h = LOUPE.offsetHeight;
+    var pad = 10;
+    var lx = x + LOUPE_OFFSET;
+    var ly = y + LOUPE_OFFSET;
+    if (lx + w > window.innerWidth - pad) lx = x - LOUPE_OFFSET - w;
+    if (ly + h > window.innerHeight - pad) ly = y - LOUPE_OFFSET - h;
+    lx = Math.max(pad, Math.min(window.innerWidth - w - pad, lx));
+    ly = Math.max(pad, Math.min(window.innerHeight - h - pad, ly));
+    LOUPE.style.left = lx + "px";
+    LOUPE.style.top = ly + "px";
+  }
+
+  function showLoupe() {
+    if (!LOUPE || !state.inspect.active) return;
+    LOUPE.classList.remove("hidden");
+    placeLoupe(state.inspect.px, state.inspect.py);
+  }
+
+  function hideLoupe() {
+    if (LOUPE) LOUPE.classList.add("hidden");
+  }
+
   function updateInspect() {
+    if (USE_LOUPE) {
+      if (!state.inspect.active) return;
+      if (MODE === "acr") {
+        var img = $("acr-image");
+        if (!img || !img.naturalWidth) return;
+        drawInspect(img, $("loupe-acr"), state.inspect.nx, state.inspect.ny, ACR_CROP);
+        drawMarker($("acr-marker"), img, state.inspect.nx, state.inspect.ny, ACR_CROP);
+      } else {
+        var li = $("left-image"), ri = $("right-image");
+        if (li && li.naturalWidth) {
+          drawInspect(li, $("loupe-left"), state.inspect.nx, state.inspect.ny, PAIR_CROP);
+          drawMarker($("left-marker"), li, state.inspect.nx, state.inspect.ny, PAIR_CROP);
+        }
+        if (ri && ri.naturalWidth) {
+          drawInspect(ri, $("loupe-right"), state.inspect.nx, state.inspect.ny, PAIR_CROP);
+          drawMarker($("right-marker"), ri, state.inspect.nx, state.inspect.ny, PAIR_CROP);
+        }
+      }
+      showLoupe();
+      return;
+    }
+    // full (formal) mode: fixed 1:1 inspection panes
     if (MODE === "acr") {
       var img = $("acr-image");
       if (!img || !img.naturalWidth) return;
-      drawInspect(img, $("acr-inspect"), state.inspect.nx, state.inspect.ny, ACR_CROP);
-      drawMarker($("acr-marker"), img, state.inspect.nx, state.inspect.ny, ACR_CROP);
+      drawInspect(img, $("acr-inspect"), state.inspect.nx, state.inspect.ny, ACR_PANE_CROP);
+      drawMarker($("acr-marker"), img, state.inspect.nx, state.inspect.ny, ACR_PANE_CROP);
     } else {
       var li = $("left-image"), ri = $("right-image");
       if (li && li.naturalWidth) {
-        drawInspect(li, $("left-inspect"), state.inspect.nx, state.inspect.ny, PAIR_CROP);
-        drawMarker($("left-marker"), li, state.inspect.nx, state.inspect.ny, PAIR_CROP);
+        drawInspect(li, $("left-inspect"), state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP);
+        drawMarker($("left-marker"), li, state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP);
       }
       if (ri && ri.naturalWidth) {
-        drawInspect(ri, $("right-inspect"), state.inspect.nx, state.inspect.ny, PAIR_CROP);
-        drawMarker($("right-marker"), ri, state.inspect.nx, state.inspect.ny, PAIR_CROP);
+        drawInspect(ri, $("right-inspect"), state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP);
+        drawMarker($("right-marker"), ri, state.inspect.nx, state.inspect.ny, PAIR_PANE_CROP);
       }
     }
   }
@@ -451,12 +512,26 @@
     var p = normFromEvent(img, e);
     state.inspect.nx = p.nx;
     state.inspect.ny = p.ny;
+    state.inspect.px = e.clientX;
+    state.inspect.py = e.clientY;
+    state.inspect.active = true;
     state.inspect.used = true;
     updateInspect();
   }
 
+  function onInspectLeave() {
+    if (!USE_LOUPE) return;
+    state.inspect.active = false;
+    hideLoupe();
+    ["acr-marker", "left-marker", "right-marker"].forEach(function (id) {
+      var m = $(id);
+      if (m) m.classList.add("hidden");
+    });
+  }
+
   function resetInspect() {
-    state.inspect = { nx: 0.5, ny: 0.5, used: false };
+    state.inspect = { nx: 0.5, ny: 0.5, px: 0, py: 0, used: false, active: false };
+    hideLoupe();
     ["acr-marker", "left-marker", "right-marker"].forEach(function (id) {
       var m = $(id);
       if (m) m.classList.add("hidden");
@@ -726,9 +801,13 @@
     $("study-title").textContent =
       (MODE === "acr" ? "图像质量评分" : "图像画质对比") + (SESSION_ID ? " · 第 " + SESSION_ID + " 场" : "");
     $("hint").textContent =
-      MODE === "acr"
-        ? "键盘 1–5 打分 · Backspace 返回 · 鼠标移到图上查看 1:1 检查窗 · F 全屏"
-        : "键盘 1 左图 / 2 差不多 / 3 右图 · Backspace 返回 · 鼠标移到图上同步查看 1:1 检查窗 · F 全屏";
+      (MODE === "acr"
+        ? "键盘 1–5 打分 · Backspace 返回 · "
+        : "键盘 1 左图 / 2 差不多 / 3 右图 · Backspace 返回 · ") +
+      (USE_LOUPE
+        ? "鼠标移到图上弹出跟随的 1:1 放大窗" + (MODE === "acr" ? "" : "（左右同步）")
+        : "鼠标移到图上查看" + (MODE === "acr" ? "右侧" : "下方") + " 1:1 检查窗") +
+      " · F 全屏";
 
     log("session_start", {
       protocol: MODE,
@@ -853,6 +932,7 @@
     var el = $(id);
     if (!el) return;
     el.addEventListener("pointermove", function (e) { onInspectMove(el, e); });
+    el.addEventListener("pointerleave", onInspectLeave);
   });
   window.addEventListener("resize", function () { if (state.phase === "trial") updateInspect(); });
   $("btn-start").addEventListener("click", submitForm);
@@ -879,6 +959,8 @@
   // ------------------------------------------------------------------- init
   async function init() {
     buildChips();
+    if (USE_LOUPE && LOUPE) LOUPE.classList.add(MODE === "acr" ? "mode-acr" : "mode-pair");
+    document.body.classList.toggle("loupe-mode", USE_LOUPE);
     $("form-title").textContent = MODE === "acr"
       ? "图像质量评分（ACR）" + (SESSION_ID ? " · 第 " + SESSION_ID + " 场 / 共 2 场" : "")
       : "图像画质对比（Pairwise）";

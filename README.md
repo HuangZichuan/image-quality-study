@@ -54,7 +54,7 @@ index.html               入口页（5 个入口）
 study.html               测试页（表单 → 说明 → 校准 → 试次 → 完成）
 assets/core.js           manifest 加载、可复现随机、试次生成
 assets/csv.js             CSV 导出（与 export_csv.py 同列）
-assets/study.js          页面流程控制（含 1:1 检查窗、场次过滤、预加载）
+assets/study.js          页面流程控制（含跟随鼠标的 1:1 放大窗、场次过滤、预加载）
 assets/style.css
 samples/session1/GT/      第 1 场原图 WebP（10 张，REF）
 samples/session1/PICO/    第 1 场 PICO WebP（50 张 = 10 content × L1–L5）
@@ -79,7 +79,10 @@ docs/参与说明.md         发给被试的说明
 - **测试集**：CLIC2020 20 个 content（10 mobile，10 professional；含竖图 / 横图 / 1 张方图）。每个 content 由 PICO / PULSE 各自 8 个原始 bpp 点中，按公共 bpp 范围 [max(min), min(max)] 取对数等距 5 个目标点（L1–L5）做最近点匹配，全部 20 个 content 的匹配误差 ≤ 10%。
 - **ACR 正式**：每场 10 个 content ×（PICO L1–L5 + PULSE L1–L5 + REF）= 110 个刺激 + 3 练习 + 11 隐藏重复 = **124 题**；拆为第 1 场 / 第 2 场，每场只加载自己的 `manifest_sessionN.json` 与 `samples/sessionN/` 下图片（预加载只拉本场 110 张），两场都做完才覆盖 20 个 content。开始前先看两张基准图（原图 REF、码率最低 L1 样例）。
 - **Pairwise 正式**：20 个 content × L1–L5 = 100 对（每对 PICO vs PULSE，同 content 同 bpp 水平）+ 3 练习 + 10 隐藏重复 = **113 组**；左右随机，可判平局。
-- **1:1 检查窗**：主图按窗口自动缩放（`object-fit: contain`）；右侧（Pairwise 为下方）有按 `devicePixelRatio` 绘制的 1:1 原像素检查窗，鼠标移到图上任意位置即可查看对应区域；被查看区域在主图上用方框标出；Pairwise 左右同步同一区域。响应日志记录 `inspect_used`。
+- **1:1 检查/放大窗**（两套，按 `set` 切换）：主图按窗口自动缩放（`object-fit: contain`）。
+  - **演示模式（`set=demo`）**：跟随鼠标的 1:1 原像素放大窗（ACR 480×480；Pairwise 左右各 300×300 并排、同一区域），鼠标移出图片即隐藏，被查看区域在主图上用方框标出（`USE_LOUPE = SET === "demo"`）。
+  - **正式模式（`set=full`）**：固定 1:1 原尺寸检查窗（ACR 360×360 在右侧；Pairwise 左右各 240×240 在下方、左右同步），不做跟随。
+- 两种模式均按 `devicePixelRatio` 绘制，响应日志记录 `inspect_used`。
 - **图片预加载**：页面打开后立即并发预加载本场实际用到的全部图片（并发 6；ACR 每场 110 张约 60–95 MB，Pairwise 全量 200 张）；表单处显示进度，校准图与前 8 张就绪即可开始，其余后台继续；试次渲染优先命中缓存。
 - 最短观看 0.5 秒；每 40 题提示休息；`Backspace` 可返回上一题；`F` 全屏。
 - 进度自动保存到 `localStorage`（键含协议 / 场次），刷新或关闭后在同一浏览器里可恢复；换浏览器 / 清缓存会丢失。

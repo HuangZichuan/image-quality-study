@@ -184,6 +184,7 @@ a { color: var(--accent); }
   justify-content: center;
   gap: 6px;
 }
+body.loupe-mode .inspect-pane { display: none; }
 .inspect-title { color: var(--muted); font-size: 12px; }
 .inspect-note { color: var(--muted); font-size: 11px; }
 .inspect-canvas {
@@ -194,10 +195,37 @@ a { color: var(--accent); }
 }
 .inspect-marker {
   position: absolute;
-  border: 2px solid #ffffff;
-  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid #ffe082;
+  background: rgba(255, 224, 130, 0.14);
   pointer-events: none;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+/* follow-cursor 1:1 loupe */
+.loupe {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  background: rgba(18, 20, 24, 0.95);
+  border: 1px solid #8a8f98;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.loupe.hidden { display: none; }
+.loupe.mode-acr .loupe-pair { display: none; }
+.loupe.mode-pair .loupe-acr { display: none; }
+.loupe-pair { display: flex; gap: 8px; }
+.loupe-cell { position: relative; }
+.loupe-cell span {
+  position: absolute;
+  left: 6px;
+  top: 5px;
+  font-size: 11px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 1px 7px;
+  border-radius: 4px;
 }
 
 #pair-stage {
